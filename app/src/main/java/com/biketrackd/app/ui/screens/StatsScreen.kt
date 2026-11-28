@@ -1,5 +1,10 @@
 package com.biketrackd.app.ui.screens
 
+import android.net.Uri
+import android.provider.OpenableColumns
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,9 +26,15 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,6 +57,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.biketrackd.app.R
 import com.biketrackd.app.data.AppDatabase
+import com.biketrackd.app.data.GpxImportException
+import com.biketrackd.app.data.GpxImportPreview
+import com.biketrackd.app.data.GpxImporter
 import com.biketrackd.app.data.PedalSession
 import com.biketrackd.app.data.UnitFormatter
 import com.biketrackd.app.data.UnitPreferences
@@ -59,13 +74,22 @@ import com.biketrackd.app.ui.components.exportSessionsAsJson
 import com.biketrackd.app.ui.components.dateLabel
 import com.biketrackd.app.ui.components.shareJson
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.room.withTransaction
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
 @Composable
-fun StatsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
+@OptIn(ExperimentalMaterial3Api::class)
+fun StatsScreen(
+    onMenuClick: () -> Unit,
+    externalGpxUri: Uri? = null,
+    onExternalGpxHandled: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val fontScale = LocalFontScale.current
     val dao = remember { AppDatabase.getInstance(context).pedalSessionDao() }
@@ -126,6 +150,50 @@ fun StatsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
     var viewingSession by remember { mutableStateOf<PedalSession?>(null) }
     val bikeDao = remember { AppDatabase.getInstance(context).bikeDao() }
     val bikes by bikeDao.getAllFlow().collectAsState(initial = emptyList())
+    var gpxPreview by remember { mutableStateOf<GpxImportPreview?>(null) }
+    var gpxImportError by remember { mutableStateOf<Int?>(null) }
+    var isImportingGpx by remember { mutableStateOf(false) }
+    var selectedImportBikeId by remember { mutableStateOf<Long?>(null) }
+    var importBikeDropdownExpanded by remember { mutableStateOf(false) }
+    val database = remember { AppDatabase.getInstance(context) }
+    val maintenanceDao = remember(database) { database.maintenancePartDao() }
+
+    val importGpx: (Uri) -> Unit = { uri ->
+        scope.launch {
+            isImportingGpx = true
+            gpxImportError = null
+            try {
+                val preview = withContext(Dispatchers.IO) {
+                    val input = context.contentResolver.openInputStream(uri)
+                        ?: throw GpxImportException(GpxImportException.Reason.INVALID_FILE)
+                    input.use { GpxImporter.parse(it) }
+                }
+                selectedImportBikeId = null
+                gpxPreview = preview
+            } catch (error: GpxImportException) {
+                gpxImportError = when (error.reason) {
+                    GpxImportException.Reason.NO_TRACK_POINTS -> R.string.gpx_import_error_no_track
+                    GpxImportException.Reason.TOO_FEW_POINTS -> R.string.gpx_import_error_too_few_points
+                    GpxImportException.Reason.TOO_MANY_POINTS -> R.string.gpx_import_error_too_many_points
+                    GpxImportException.Reason.INVALID_FILE -> R.string.gpx_import_error_invalid
+                }
+            } catch (_: Exception) {
+                gpxImportError = R.string.gpx_import_error_invalid
+            } finally {
+                isImportingGpx = false
+            }
+        }
+    }
+    val gpxPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(importGpx)
+    }
+
+    androidx.compose.runtime.LaunchedEffect(externalGpxUri) {
+        externalGpxUri?.let { uri ->
+            importGpx(uri)
+            onExternalGpxHandled()
+        }
+    }
 
     if (sessionToDelete != null) {
         AlertDialog(
@@ -147,6 +215,157 @@ fun StatsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                     Text(stringResource(R.string.btn_cancel))
                 }
             },
+        )
+    }
+
+    gpxPreview?.let { preview ->
+        val session = preview.session
+        val importedDate = remember(session.timestamp) {
+            SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date(session.timestamp))
+        }
+        AlertDialog(
+            onDismissRequest = { gpxPreview = null },
+            title = {
+                Text(preview.trackName ?: stringResource(R.string.title_gpx_import_preview))
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.gpx_preview_date, importedDate))
+                    Text(
+                        stringResource(
+                            R.string.gpx_preview_distance,
+                            UnitFormatter.formatLongDistance(session.totalDistance, unitSystem),
+                        ),
+                    )
+                    Text(stringResource(R.string.gpx_preview_points, preview.pointCount))
+                    ExposedDropdownMenuBox(
+                        expanded = importBikeDropdownExpanded,
+                        onExpandedChange = { importBikeDropdownExpanded = it },
+                    ) {
+                        OutlinedTextField(
+                            value = bikes.firstOrNull { it.id == selectedImportBikeId }?.name
+                                ?: stringResource(R.string.label_no_bike_selected),
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.label_bike)) },
+                            trailingIcon = {
+                                ExposedDropdownMenuDefaults.TrailingIcon(
+                                    expanded = importBikeDropdownExpanded,
+                                )
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(),
+                        )
+                        ExposedDropdownMenu(
+                            expanded = importBikeDropdownExpanded,
+                            onDismissRequest = { importBikeDropdownExpanded = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.label_no_bike_selected)) },
+                                onClick = {
+                                    selectedImportBikeId = null
+                                    importBikeDropdownExpanded = false
+                                },
+                            )
+                            bikes.forEach { bike ->
+                                DropdownMenuItem(
+                                    text = { Text(bike.name) },
+                                    onClick = {
+                                        selectedImportBikeId = bike.id
+                                        importBikeDropdownExpanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
+                    if (preview.hasTimestamps) {
+                        Text(stringResource(R.string.gpx_preview_duration, formatImportDuration(session.durationSeconds)))
+                        Text(
+                            stringResource(
+                                R.string.gpx_preview_speeds,
+                                UnitFormatter.formatSpeed(session.avgSpeed, unitSystem),
+                                UnitFormatter.formatSpeed(session.maxSpeed, unitSystem),
+                            ),
+                        )
+                    } else {
+                        Text(stringResource(R.string.gpx_preview_no_time))
+                    }
+                    if (preview.hasElevation) {
+                        Text(
+                            stringResource(
+                                R.string.gpx_preview_elevation,
+                                Math.round(session.elevationGain ?: 0f),
+                                Math.round(session.elevationLoss ?: 0f),
+                            ),
+                        )
+                    } else {
+                        Text(stringResource(R.string.gpx_preview_no_elevation))
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch {
+                        try {
+                            val bikeId = selectedImportBikeId?.takeIf { id ->
+                                bikes.any { it.id == id }
+                            }
+                            val importedSession = session.copy(bikeId = bikeId)
+                            database.withTransaction {
+                                dao.insert(importedSession)
+                                bikeId?.let {
+                                    maintenanceDao.addKmToBikeParts(
+                                        it,
+                                        importedSession.totalDistance / 1000f,
+                                    )
+                                }
+                            }
+                            Toast.makeText(context, R.string.gpx_import_success, Toast.LENGTH_SHORT).show()
+                            gpxPreview = null
+                            selectedImportBikeId = null
+                        } catch (_: Exception) {
+                            gpxPreview = null
+                            gpxImportError = R.string.gpx_import_error_invalid
+                        }
+                    }
+                }) {
+                    Text(stringResource(R.string.btn_import))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { gpxPreview = null }) {
+                    Text(stringResource(R.string.btn_cancel))
+                }
+            },
+        )
+    }
+
+    gpxImportError?.let { errorString ->
+        AlertDialog(
+            onDismissRequest = { gpxImportError = null },
+            title = { Text(stringResource(R.string.title_gpx_import_error)) },
+            text = { Text(stringResource(errorString)) },
+            confirmButton = {
+                TextButton(onClick = { gpxImportError = null }) {
+                    Text(stringResource(R.string.btn_ok))
+                }
+            },
+        )
+    }
+
+    if (isImportingGpx) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.title_gpx_importing)) },
+            text = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.gpx_importing_message))
+                }
+            },
+            confirmButton = {},
         )
     }
 
@@ -557,9 +776,29 @@ fun StatsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
             )
         }
 
-        // === Export All button ===
         item {
             Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = {
+                    gpxPicker.launch(
+                        arrayOf(
+                            "application/gpx+xml",
+                            "application/xml",
+                            "text/xml",
+                            "application/octet-stream",
+                        ),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Text(stringResource(R.string.btn_import_gpx))
+            }
+        }
+
+        // === Export All button ===
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = {
                     val json = exportSessionsAsJson(sessions)
@@ -586,4 +825,11 @@ fun StatsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
             )
         }
     }
+}
+
+private fun formatImportDuration(seconds: Long): String {
+    val hours = seconds / 3600
+    val minutes = (seconds % 3600) / 60
+    val remainingSeconds = seconds % 60
+    return String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, remainingSeconds)
 }

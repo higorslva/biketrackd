@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.automirrored.filled.DirectionsBike
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Settings
@@ -40,7 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.biketrackd.app.R
 import com.biketrackd.app.ui.LocalFontScale
 
-enum class Screen { GPS, SPEEDOMETER, BIKES, MAINTENANCE, STATISTICS, ABOUT, SETTINGS }
+enum class Screen { LANDING, GPS, SPEEDOMETER, BIKES, MAINTENANCE, STATISTICS, ABOUT, SETTINGS }
 
 @Composable
 fun Sidebar(
@@ -66,6 +67,12 @@ fun Sidebar(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top),
     ) {
+        SidebarButton(
+            icon = { Icon(Icons.Default.Home, contentDescription = stringResource(R.string.desc_sidebar_home), modifier = Modifier.size(24.dp)) },
+            label = stringResource(R.string.desc_sidebar_home),
+            selected = currentScreen == Screen.LANDING,
+            onClick = { onScreenSelected(Screen.LANDING) },
+        )
         SidebarButton(
             icon = { Icon(Icons.Default.Map, contentDescription = stringResource(R.string.desc_sidebar_gps), modifier = Modifier.size(24.dp)) },
             label = stringResource(R.string.desc_sidebar_gps),

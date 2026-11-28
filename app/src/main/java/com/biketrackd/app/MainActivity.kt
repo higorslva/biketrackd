@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -53,7 +54,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.biketrackd.app.data.AppDatabase
 import com.biketrackd.app.R
-import com.biketrackd.app.data.Bike
 import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
 import com.biketrackd.app.data.LanguagePreferences
@@ -71,6 +71,7 @@ import com.biketrackd.app.ui.components.Sidebar
 import com.biketrackd.app.ui.components.StatusBar
 import com.biketrackd.app.ui.screens.BikesScreen
 import com.biketrackd.app.ui.screens.GpsScreen
+import com.biketrackd.app.ui.screens.LandingScreen
 import com.biketrackd.app.ui.screens.MaintenanceScreen
 import com.biketrackd.app.ui.screens.SettingsScreen
 import com.biketrackd.app.ui.screens.SpeedometerScreen
@@ -83,6 +84,8 @@ import kotlinx.coroutines.launch
 import org.maplibre.android.MapLibre
 
 class MainActivity : ComponentActivity() {
+
+    private var pendingGpxUri by mutableStateOf<Uri?>(null)
 
     override fun attachBaseContext(newBase: Context) {
         val lang = LanguagePreferences.get(newBase)
@@ -125,6 +128,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingGpxUri = gpxUriFromIntent(intent)
 
         MapLibre.getInstance(this)
 
@@ -160,16 +164,13 @@ class MainActivity : ComponentActivity() {
                     burnInEnabled = burnInPrefsEnabled && burnInDimText,
                 ) {
                     var currentScreen by androidx.compose.runtime.remember {
-                    androidx.compose.runtime.mutableStateOf(Screen.GPS)
+                    androidx.compose.runtime.mutableStateOf(Screen.LANDING)
                 }
                 var pendingSession by androidx.compose.runtime.remember {
                     mutableStateOf<SessionSummary?>(null)
                 }
                 var selectedBikeId by androidx.compose.runtime.remember {
                     mutableStateOf<Long?>(null)
-                }
-                var showBikeSelector by androidx.compose.runtime.remember {
-                    mutableStateOf(false)
                 }
                 var showSidebar by androidx.compose.runtime.remember {
                     mutableStateOf(false)
@@ -188,6 +189,24 @@ class MainActivity : ComponentActivity() {
                 val wornCount by partDao.getWornCountFlow().collectAsState(initial = 0)
                 val wornCritical by partDao.getWornCriticalFlow().collectAsState(initial = 0)
                 val locationState by LocationRepository.state.collectAsState()
+                LaunchedEffect(pendingGpxUri, locationState.isSessionActive) {
+                    if (pendingGpxUri != null) {
+                        currentScreen = if (locationState.isSessionActive && selectedBikeId != null) {
+                            Screen.STATISTICS
+                        } else {
+                            Screen.LANDING
+                        }
+                        showSidebar = false
+                    }
+                }
+                LaunchedEffect(bikes, selectedBikeId) {
+                    if (selectedBikeId != null && bikes.none { it.id == selectedBikeId }) {
+                        selectedBikeId = null
+                        if (currentScreen in setOf(Screen.GPS, Screen.SPEEDOMETER, Screen.MAINTENANCE, Screen.STATISTICS)) {
+                            currentScreen = Screen.LANDING
+                        }
+                    }
+                }
                 val burnInDimmingEnabled = BurnInPreferences.isDimmingEnabled(this@MainActivity)
                 val burnInActive = burnInPrefsEnabled && burnInDimmingEnabled
                 var lastInteractionMs by remember { mutableStateOf(System.currentTimeMillis()) }
@@ -222,6 +241,28 @@ class MainActivity : ComponentActivity() {
                         Row(modifier = Modifier.weight(1f)) {
                             Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                                 when (currentScreen) {
+                                    Screen.LANDING -> LandingScreen(
+                                        bikes = bikes,
+                                        onMenuClick = { showSidebar = true },
+                                        onBikeSelected = { bike ->
+                                            if (locationState.isSessionActive) {
+                                                Toast.makeText(
+                                                    this@MainActivity,
+                                                    R.string.toast_end_session_before_switch,
+                                                    Toast.LENGTH_SHORT,
+                                                ).show()
+                                            } else {
+                                                selectedBikeId = bike.id
+                                                currentScreen = if (pendingGpxUri != null) {
+                                                    Screen.STATISTICS
+                                                } else {
+                                                    Screen.GPS
+                                                }
+                                            }
+                                        },
+                                        onAddBike = { currentScreen = Screen.BIKES },
+                                        onOpenSettings = { currentScreen = Screen.SETTINGS },
+                                    )
                                     Screen.GPS -> GpsScreen(
                                         onMenuClick = { showSidebar = true },
                                         showMiniSpeedometer = showMiniSpeedometer,
@@ -235,55 +276,15 @@ class MainActivity : ComponentActivity() {
                                     )
                                     Screen.BIKES -> BikesScreen(onMenuClick = { showSidebar = true })
                                     Screen.MAINTENANCE -> MaintenanceScreen(onMenuClick = { showSidebar = true })
-                                    Screen.STATISTICS -> StatsScreen(onMenuClick = { showSidebar = true })
+                                    Screen.STATISTICS -> StatsScreen(
+                                        onMenuClick = { showSidebar = true },
+                                        externalGpxUri = pendingGpxUri,
+                                        onExternalGpxHandled = { pendingGpxUri = null },
+                                    )
                                     Screen.ABOUT -> AboutScreen(onMenuClick = { showSidebar = true })
                                     Screen.SETTINGS -> SettingsScreen(onMenuClick = { showSidebar = true })
                                 }
 
-                // Bike selector dialog
-                if (showBikeSelector) {
-                    AlertDialog(
-                        onDismissRequest = { showBikeSelector = false },
-                        title = { Text(stringResource(R.string.dialog_select_bike_title)) },
-                        text = {
-                            Column {
-                                bikes.forEach { bike ->
-                                    Text(
-                                        text = bike.name,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clickable {
-                                                selectedBikeId = bike.id
-                                                showBikeSelector = false
-                                                LocationRepository.startSession()
-                                            }
-                                            .padding(vertical = 12.dp),
-                                    )
-                                }
-                                Text(
-                                    text = stringResource(R.string.label_no_bike_selected),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            selectedBikeId = null
-                                            showBikeSelector = false
-                                            LocationRepository.startSession()
-                                        }
-                                        .padding(vertical = 12.dp),
-                                )
-                            }
-                        },
-                        confirmButton = {},
-                        dismissButton = {
-                            TextButton(onClick = { showBikeSelector = false }) {
-                                Text(stringResource(R.string.btn_cancel))
-                            }
-                        },
-                    )
-                }
             }
         }
 
@@ -291,14 +292,7 @@ class MainActivity : ComponentActivity() {
                             StatusBar(
                                 batteryLevel = batteryLevel,
                                 isBatteryCharging = isBatteryCharging,
-                                onStartSession = {
-                                    if (bikes.isNotEmpty()) {
-                                        showBikeSelector = true
-                                    } else {
-                                        selectedBikeId = null
-                                        LocationRepository.startSession()
-                                    }
-                                },
+                                onStartSession = { if (selectedBikeId != null) LocationRepository.startSession() },
                                 onStopSession = {
                                     pendingSession = LocationRepository.stopSession()
                                 },
@@ -322,8 +316,32 @@ class MainActivity : ComponentActivity() {
                                 currentScreen = currentScreen,
                                 wornCount = wornCount,
                                 onScreenSelected = { screen ->
-                                    currentScreen = screen
-                                    showSidebar = false
+                                    val bikeRequired = screen in setOf(
+                                        Screen.GPS,
+                                        Screen.SPEEDOMETER,
+                                        Screen.MAINTENANCE,
+                                        Screen.STATISTICS,
+                                    )
+                                    when {
+                                        screen == Screen.LANDING && locationState.isSessionActive -> {
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                R.string.toast_end_session_before_switch,
+                                                Toast.LENGTH_SHORT,
+                                            ).show()
+                                        }
+                                        bikeRequired && selectedBikeId == null -> {
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                R.string.toast_select_bike_required,
+                                                Toast.LENGTH_SHORT,
+                                            ).show()
+                                        }
+                                        else -> {
+                                            currentScreen = screen
+                                            showSidebar = false
+                                        }
+                                    }
                                 },
                                 burnInDimmed = burnInDimmed,
                             )
@@ -342,7 +360,6 @@ class MainActivity : ComponentActivity() {
                     AlertDialog(
                         onDismissRequest = {
                             pendingSession = null
-                            selectedBikeId = null
                         },
                         title = { Text(stringResource(R.string.dialog_save_title)) },
                         text = {
@@ -376,7 +393,6 @@ class MainActivity : ComponentActivity() {
                                         }
                                         LocationRepository.addToTotalOdometer(summary.totalDistance)
                                         LocationRepository.resetSession()
-                                        selectedBikeId = null
                                         pendingSession = null
                                     }
                             }) { Text(stringResource(R.string.btn_save)) }
@@ -384,7 +400,6 @@ class MainActivity : ComponentActivity() {
                         dismissButton = {
                             TextButton(onClick = {
                                 LocationRepository.resetSession()
-                                selectedBikeId = null
                                 pendingSession = null
                             }) { Text(stringResource(R.string.btn_discard)) }
                         },
@@ -405,6 +420,12 @@ class MainActivity : ComponentActivity() {
         if (hasLocationPermission()) {
             startGpsService()
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingGpxUri = gpxUriFromIntent(intent)
     }
 
     override fun onStop() {
@@ -480,6 +501,9 @@ class MainActivity : ComponentActivity() {
             this, Manifest.permission.ACCESS_FINE_LOCATION
         ) == PackageManager.PERMISSION_GRANTED
     }
+
+    private fun gpxUriFromIntent(intent: Intent?): Uri? =
+        intent?.takeIf { it.action == Intent.ACTION_VIEW }?.data
 
     private fun startGpsService() {
         LocationService.start(this)

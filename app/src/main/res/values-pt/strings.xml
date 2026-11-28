@@ -13,10 +13,18 @@
 
     <!-- Screen headers -->
     <string name="screen_stats">Estat\u00edsticas</string>
+    <string name="screen_landing">Selecionar bicicleta</string>
     <string name="screen_bikes">Bikes</string>
     <string name="screen_maintenance">Manuten\u00e7\u00e3o</string>
     <string name="screen_settings">Configura\u00e7\u00f5es</string>
     <string name="screen_about">Sobre</string>
+    <string name="landing_subtitle">Escolha a bicicleta desta pedalada.</string>
+    <string name="landing_no_bikes">Adicione uma bicicleta para usar o GPS, o mapa e registrar pedaladas.</string>
+    <string name="landing_add_bike">Adicionar bicicleta</string>
+    <string name="landing_settings">Configurações do app</string>
+    <string name="desc_sidebar_home">INÍCIO</string>
+    <string name="toast_select_bike_required">Selecione uma bicicleta antes de abrir esta tela.</string>
+    <string name="toast_end_session_before_switch">Encerre a pedalada ativa antes de trocar de bicicleta.</string>
 
     <!-- StatusBar -->
     <string name="desc_battery">Bateria</string>
@@ -75,6 +83,25 @@
     <string name="section_this_month">Este M\u00eas</string>
     <string name="section_best_session">Melhor Sess\u00e3o</string>
     <string name="btn_export_all">Exportar Tudo</string>
+    <string name="btn_import_gpx">Importar GPX</string>
+    <string name="btn_import">Importar</string>
+    <string name="title_gpx_import_preview">Prévia da importação GPX</string>
+    <string name="title_gpx_import_error">Não foi possível importar</string>
+    <string name="title_gpx_importing">Lendo GPX</string>
+    <string name="gpx_importing_message">Analisando pontos da trilha…</string>
+    <string name="gpx_preview_date">Data: %1$s</string>
+    <string name="gpx_preview_distance">Distância: %1$s</string>
+    <string name="gpx_preview_points">Pontos da trilha: %1$d</string>
+    <string name="gpx_preview_duration">Tempo total: %1$s</string>
+    <string name="gpx_preview_speeds">Velocidade média / máxima: %1$s / %2$s</string>
+    <string name="gpx_preview_no_time">O arquivo não tem horários por ponto; não foi possível calcular tempo e velocidade.</string>
+    <string name="gpx_preview_elevation">Subida / descida: %1$d m / %2$d m</string>
+    <string name="gpx_preview_no_elevation">O arquivo não tem dados de elevação.</string>
+    <string name="gpx_import_error_no_track">Este GPX não contém uma trilha.</string>
+    <string name="gpx_import_error_too_few_points">A trilha precisa ter pelo menos dois pontos válidos.</string>
+    <string name="gpx_import_error_too_many_points">Este GPX tem pontos demais para importar.</string>
+    <string name="gpx_import_error_invalid">Não foi possível ler um GPX válido.</string>
+    <string name="gpx_import_success">Sessão GPX importada.</string>
     <string name="toast_export_all">Dados exportados</string>
     <string name="dialog_delete_title">Apagar sess\u00e3o?</string>
     <string name="dialog_delete_message">Esta a\u00e7\u00e3o n\u00e3o pode ser desfeita.</string>

@@ -13,10 +13,18 @@
 
     <!-- Screen headers -->
     <string name="screen_stats">Statistics</string>
+    <string name="screen_landing">Select a bike</string>
     <string name="screen_bikes">Bikes</string>
     <string name="screen_maintenance">Maintenance</string>
     <string name="screen_settings">Settings</string>
     <string name="screen_about">About</string>
+    <string name="landing_subtitle">Choose the bike for this ride.</string>
+    <string name="landing_no_bikes">Add a bike to start using GPS, maps, and ride tracking.</string>
+    <string name="landing_add_bike">Add a bike</string>
+    <string name="landing_settings">App settings</string>
+    <string name="desc_sidebar_home">HOME</string>
+    <string name="toast_select_bike_required">Select a bike before opening this screen.</string>
+    <string name="toast_end_session_before_switch">End the active ride before switching bikes.</string>
 
     <!-- StatusBar -->
     <string name="desc_battery">Battery</string>
@@ -75,6 +83,25 @@
     <string name="section_this_month">This Month</string>
     <string name="section_best_session">Best Session</string>
     <string name="btn_export_all">Export All</string>
+    <string name="btn_import_gpx">Import GPX</string>
+    <string name="btn_import">Import</string>
+    <string name="title_gpx_import_preview">GPX import preview</string>
+    <string name="title_gpx_import_error">Cannot import GPX</string>
+    <string name="title_gpx_importing">Reading GPX</string>
+    <string name="gpx_importing_message">Parsing track points…</string>
+    <string name="gpx_preview_date">Date: %1$s</string>
+    <string name="gpx_preview_distance">Distance: %1$s</string>
+    <string name="gpx_preview_points">Track points: %1$d</string>
+    <string name="gpx_preview_duration">Elapsed time: %1$s</string>
+    <string name="gpx_preview_speeds">Average / max speed: %1$s / %2$s</string>
+    <string name="gpx_preview_no_time">No point timestamps; time and speed cannot be calculated.</string>
+    <string name="gpx_preview_elevation">Elevation gain / loss: %1$d m / %2$d m</string>
+    <string name="gpx_preview_no_elevation">No elevation data in this file.</string>
+    <string name="gpx_import_error_no_track">This GPX file does not contain a track.</string>
+    <string name="gpx_import_error_too_few_points">The track needs at least two valid points.</string>
+    <string name="gpx_import_error_too_many_points">This GPX has too many points to import.</string>
+    <string name="gpx_import_error_invalid">The file could not be read as a valid GPX.</string>
+    <string name="gpx_import_success">GPX session imported.</string>
     <string name="toast_export_all">Data exported</string>
     <string name="dialog_delete_title">Delete session?</string>
     <string name="dialog_delete_message">This action cannot be undone.</string>
