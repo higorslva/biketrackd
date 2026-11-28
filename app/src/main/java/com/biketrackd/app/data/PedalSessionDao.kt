@@ -26,6 +26,21 @@ interface PedalSessionDao {
     @Query("SELECT COALESCE(AVG(avgSpeed), 0) FROM pedal_history")
     fun getOverallAvgSpeedFlow(): Flow<Float>
 
+    @Query("SELECT COALESCE(SUM(totalDistance), 0) FROM pedal_history WHERE bikeId = :bikeId")
+    fun getBikeDistanceFlow(bikeId: Long): Flow<Float>
+
+    @Query("SELECT COUNT(*) FROM pedal_history WHERE bikeId = :bikeId")
+    fun getBikeSessionCountFlow(bikeId: Long): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(durationSeconds), 0) FROM pedal_history WHERE bikeId = :bikeId")
+    fun getBikeDurationFlow(bikeId: Long): Flow<Long>
+
+    @Query("SELECT CASE WHEN SUM(durationSeconds) > 0 THEN SUM(totalDistance) * 3.6 / SUM(durationSeconds) ELSE 0 END FROM pedal_history WHERE bikeId = :bikeId")
+    fun getBikeAverageSpeedFlow(bikeId: Long): Flow<Float>
+
+    @Query("SELECT COALESCE(MAX(maxSpeed), 0) FROM pedal_history WHERE bikeId = :bikeId")
+    fun getBikeMaxSpeedFlow(bikeId: Long): Flow<Float>
+
     // Records
     @Query("SELECT COALESCE(MAX(totalDistance), 0) FROM pedal_history")
     fun getBestDistanceFlow(): Flow<Float>

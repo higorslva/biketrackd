@@ -12,4 +12,5 @@ data class Bike(
     val acquisitionDate: Long = 0L,
     val notes: String = "",
     val isDefault: Boolean = false,
+    val photoPath: String? = null,
 )
