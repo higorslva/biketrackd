@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -109,7 +110,8 @@ fun BikesScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                 val oldDraftPath = copiedDraftPhotoPath
                 val photoPath = try {
                     withContext(Dispatchers.IO) { saveBikePhoto(context, selectedUri) }
-                } catch (_: Exception) {
+                } catch (error: Exception) {
+                    Log.e("BikePhoto", "Failed to import selected bicycle photo", error)
                     null
                 }
                 if (photoPath == null) {
@@ -710,33 +712,55 @@ private fun formatBikeDuration(seconds: Long): String {
 }
 
 private fun saveBikePhoto(context: Context, uri: Uri): String {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    context.contentResolver.openInputStream(uri)?.use { input ->
-        BitmapFactory.decodeStream(input, null, bounds)
-    } ?: error("Unable to read selected image")
-    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Invalid image" }
-
-    val maxDimension = 1600
-    var sampleSize = 1
-    while (bounds.outWidth / sampleSize > maxDimension || bounds.outHeight / sampleSize > maxDimension) {
-        sampleSize *= 2
+    val importDirectory = File(context.cacheDir, "bike_photo_imports")
+    check(importDirectory.exists() || importDirectory.mkdirs()) {
+        "Unable to create temporary photo directory"
     }
-    val bitmap = context.contentResolver.openInputStream(uri)?.use { input ->
-        BitmapFactory.decodeStream(
-            input,
-            null,
+    val sourceCopy = File.createTempFile("selected_bike_photo_", ".tmp", importDirectory)
+    try {
+        val input = context.contentResolver.openInputStream(uri)
+            ?: error("The selected image provider returned no data")
+        input.use { source ->
+            sourceCopy.outputStream().use { output -> source.copyTo(output) }
+        }
+
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(sourceCopy.absolutePath, bounds)
+        require(bounds.outWidth > 0 && bounds.outHeight > 0) {
+            "The selected file is not a supported image"
+        }
+
+        val maxDimension = 1600
+        var sampleSize = 1
+        while (bounds.outWidth / sampleSize > maxDimension || bounds.outHeight / sampleSize > maxDimension) {
+            sampleSize *= 2
+        }
+        val bitmap = BitmapFactory.decodeFile(
+            sourceCopy.absolutePath,
             BitmapFactory.Options().apply { inSampleSize = sampleSize },
-        )
-    } ?: error("Unable to decode selected image")
+        ) ?: error("Unable to decode the selected image")
 
-    val directory = File(context.filesDir, "bike_photos")
-    check(directory.exists() || directory.mkdirs()) { "Unable to create photo directory" }
-    val destination = File(directory, "${UUID.randomUUID()}.jpg")
-    FileOutputStream(destination).use { output ->
-        check(bitmap.compress(Bitmap.CompressFormat.JPEG, 85, output)) { "Unable to save selected image" }
+        try {
+            val directory = File(context.filesDir, "bike_photos")
+            check(directory.exists() || directory.mkdirs()) { "Unable to create photo directory" }
+            val outputFile = File(directory, "${UUID.randomUUID()}.jpg")
+            try {
+                FileOutputStream(outputFile).use { output ->
+                    check(bitmap.compress(Bitmap.CompressFormat.JPEG, 85, output)) {
+                        "Unable to save selected image"
+                    }
+                }
+            } catch (error: Exception) {
+                outputFile.delete()
+                throw error
+            }
+            return outputFile.absolutePath
+        } finally {
+            bitmap.recycle()
+        }
+    } finally {
+        sourceCopy.delete()
     }
-    bitmap.recycle()
-    return destination.absolutePath
 }
 
 private fun deleteBikePhoto(path: String?) {
