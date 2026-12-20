@@ -74,6 +74,7 @@ object BackupManager {
         prefs.put("language", LanguagePreferences.get(context))
         prefs.put("unit_system", UnitPreferences.get(context).ordinal)
         prefs.put("orientation", OrientationPreferences.get(context).ordinal)
+        prefs.put("dashboard_layout", DashboardPreferences.get(context).ordinal)
         json.put("preferences", prefs)
 
         return json.toString(2)
@@ -106,6 +107,12 @@ object BackupManager {
             if (prefs.has("unit_system")) {
                 val unit = UnitPreferences.UnitSystem.entries.getOrElse(prefs.optInt("unit_system", 0)) { UnitPreferences.UnitSystem.METRIC }
                 UnitPreferences.set(context, unit)
+            }
+            if (prefs.has("dashboard_layout")) {
+                val layout = DashboardPreferences.Layout.entries.getOrElse(
+                    prefs.optInt("dashboard_layout", 0),
+                ) { DashboardPreferences.Layout.STANDARD }
+                DashboardPreferences.set(context, layout)
             }
             if (prefs.has("orientation")) {
                 val orient = OrientationPreferences.Orientation.entries.getOrElse(prefs.optInt("orientation", 2)) { OrientationPreferences.Orientation.AUTOMATIC }

@@ -282,15 +282,3 @@ private fun formatElapsedMini(seconds: Long): String {
     return String.format("%02d:%02d:%02d", h, m, s)
 }
 
-@Composable
-private fun weatherIconPainter(code: Int): Painter = when (code) {
-    0 -> painterResource(R.drawable.ic_weather_clear)
-    in 1..3 -> painterResource(R.drawable.ic_weather_cloudy)
-    in 45..48 -> painterResource(R.drawable.ic_weather_cloudy)
-    in 51..55 -> painterResource(R.drawable.ic_weather_rain)
-    in 61..65 -> painterResource(R.drawable.ic_weather_rain)
-    in 71..77 -> painterResource(R.drawable.ic_weather_snow)
-    in 80..82 -> painterResource(R.drawable.ic_weather_rain)
-    in 95..99 -> painterResource(R.drawable.ic_weather_storm)
-    else -> painterResource(R.drawable.ic_weather_clear)
-}

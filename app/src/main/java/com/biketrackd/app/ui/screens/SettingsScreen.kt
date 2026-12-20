@@ -56,6 +56,7 @@ import com.biketrackd.app.data.SpeedLimitPreferences
 import com.biketrackd.app.data.AppDatabase
 import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
+import com.biketrackd.app.data.DashboardPreferences
 import com.biketrackd.app.data.GraphHopperPreferences
 import com.biketrackd.app.data.LanguagePreferences
 import com.biketrackd.app.data.MapOfflineManager
@@ -99,6 +100,7 @@ fun SettingsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
 
     var unitSystem by remember { mutableStateOf(UnitPreferences.get(context)) }
     var orientationPref by remember { mutableStateOf(OrientationPreferences.get(context)) }
+    var dashboardLayout by remember { mutableStateOf(DashboardPreferences.get(context)) }
 
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
@@ -494,6 +496,90 @@ fun SettingsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                         )
                         Text(
                             text = stringResource(R.string.label_portrait),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+
+        // === Dashboard section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_dashboard),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.dashboard_layout_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                dashboardLayout = DashboardPreferences.Layout.STANDARD
+                                DashboardPreferences.set(context, DashboardPreferences.Layout.STANDARD)
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = dashboardLayout == DashboardPreferences.Layout.STANDARD,
+                            onClick = {
+                                dashboardLayout = DashboardPreferences.Layout.STANDARD
+                                DashboardPreferences.set(context, DashboardPreferences.Layout.STANDARD)
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.dashboard_layout_standard),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                dashboardLayout = DashboardPreferences.Layout.CLUSTER
+                                DashboardPreferences.set(context, DashboardPreferences.Layout.CLUSTER)
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = dashboardLayout == DashboardPreferences.Layout.CLUSTER,
+                            onClick = {
+                                dashboardLayout = DashboardPreferences.Layout.CLUSTER
+                                DashboardPreferences.set(context, DashboardPreferences.Layout.CLUSTER)
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.dashboard_layout_cluster),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )

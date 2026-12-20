@@ -40,8 +40,9 @@
     <string name="label_warning_eng">ENG</string>
     <string name="label_warning_gps">GPS</string>
     <string name="label_warning_tmp">TMP</string>
-    <string name="warning_speed_limit">\u26a0 BIKE LANE %1$d %2$s</string>
+    <string name="warning_speed_limit">BIKE LANE %1$d %2$s</string>
     <string name="label_altitude">ALTITUDE</string>
+    <string name="label_battery">BATTERY</string>
     <string name="label_grade">GRADE</string>
     <string name="label_max">MAX</string>
     <string name="label_time">TIME</string>
@@ -131,6 +132,10 @@
     <string name="label_portrait">Portrait</string>
     <string name="section_language">Language</string>
     <string name="section_appearance">Appearance</string>
+    <string name="section_dashboard">Dashboard</string>
+    <string name="dashboard_layout_desc">Choose the layout of the dashboard screen.</string>
+    <string name="dashboard_layout_standard">Standard</string>
+    <string name="dashboard_layout_cluster">Instruments</string>
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>

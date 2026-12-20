@@ -40,8 +40,9 @@
     <string name="label_warning_eng">ENG</string>
     <string name="label_warning_gps">GPS</string>
     <string name="label_warning_tmp">TMP</string>
-    <string name="warning_speed_limit">\u26a0 CICLOVIA %1$d %2$s</string>
+    <string name="warning_speed_limit">CICLOVIA %1$d %2$s</string>
     <string name="label_altitude">ALTITUDE</string>
+    <string name="label_battery">BATERIA</string>
     <string name="label_grade">INCLINA\u00c7\u00c3O</string>
     <string name="label_max">M\u00c1X</string>
     <string name="label_time">TEMPO</string>
@@ -131,6 +132,10 @@
     <string name="label_portrait">Retrato</string>
     <string name="section_language">Idioma</string>
     <string name="section_appearance">Apar\u00eancia</string>
+    <string name="section_dashboard">Painel</string>
+    <string name="dashboard_layout_desc">Escolha o layout da tela de painel.</string>
+    <string name="dashboard_layout_standard">Padrão</string>
+    <string name="dashboard_layout_cluster">Instrumentos</string>
     <string name="theme_system">Padr\u00e3o do sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
