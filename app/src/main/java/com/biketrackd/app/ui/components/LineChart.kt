@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.biketrackd.app.ui.LocalFontScale
+import com.biketrackd.app.ui.theme.ManropeFamily
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -58,7 +59,11 @@ fun LineChart(
 
     val fontScale = LocalFontScale.current
     val textMeasurer = rememberTextMeasurer()
-    val labelStyle = TextStyle(fontSize = (8 * fontScale).sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val labelStyle = TextStyle(
+        fontFamily = ManropeFamily,
+        fontSize = (8 * fontScale).sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
     val outlineVariant = MaterialTheme.colorScheme.outlineVariant
     val surfaceColor = MaterialTheme.colorScheme.surface
 
