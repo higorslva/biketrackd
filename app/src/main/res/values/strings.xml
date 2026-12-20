@@ -31,8 +31,8 @@
     <string name="label_gps">GPS:</string>
     <string name="label_gps_ok">OK</string>
     <string name="desc_weather">Weather</string>
-    <string name="btn_end_session">\u23f9 STOP</string>
-    <string name="btn_start_session">\u25b6 START</string>
+    <string name="btn_end_session">STOP</string>
+    <string name="btn_start_session">START</string>
     <string name="desc_clock">Clock</string>
 
     <!-- Speedometer labels -->
@@ -71,7 +71,7 @@
     <string name="stat_avg_speed">Average Speed</string>
     <string name="section_records">Personal Records</string>
     <string name="stat_best_distance">\ud83d\udd25 Best Distance</string>
-    <string name="stat_best_time">\u23f1  Best Time</string>
+    <string name="stat_best_time">Best Time</string>
     <string name="stat_best_avg">\ud83d\udcc8 Best Average</string>
     <string name="stat_best_max_speed">\ud83d\ude80 Best Max Speed</string>
     <string name="stat_avg_distance">Avg Distance / Session</string>
@@ -107,7 +107,7 @@
     <string name="dialog_delete_message">This action cannot be undone.</string>
     <string name="label_record_on">on %s</string>
     <string name="section_distance_week">Distance per Week</string>
-    <string name="stat_max_speed">\u26a1 Max Speed</string>
+    <string name="stat_max_speed">Max Speed</string>
     <string name="btn_delete">Delete</string>
     <string name="section_distance_month">Distance per Month</string>
     <string name="btn_toggle_monthly">Monthly</string>
@@ -142,7 +142,7 @@
     <string name="section_gh">GraphHopper Routes</string>
     <string name="label_gh_desc">API key for A\u2192B navigation (graphhopper.com)</string>
     <string name="label_gh_api_key">GraphHopper API Key</string>
-    <string name="label_gh_saved">Saved \u2713</string>
+    <string name="label_gh_saved">Saved</string>
     <string name="dialog_gh_no_key_title">API Key required</string>
     <string name="dialog_gh_no_key_message">To use A\u2192B routing, sign up at graphhopper.com and add your API key in Settings.</string>
     <string name="btn_sign_up">Sign up</string>
@@ -168,7 +168,7 @@
     <string name="btn_tracar_rota">GET ROUTE</string>
     <string name="btn_following">FOLLOWING</string>
     <string name="btn_follow">FOLLOW</string>
-    <string name="btn_saved_offline">\u2713 Saved</string>
+    <string name="btn_saved_offline">Saved</string>
     <string name="btn_save_offline">Save offline</string>
     <string name="dialog_download_title">Download offline map</string>
     <string name="dialog_download_message">Download vector tiles zoom 10 to 15 within a 40km radius around your current position?\n\nRecommended: use Wi-Fi. Vector maps are 5-10x smaller than raster.</string>

@@ -108,18 +108,36 @@ fun SessionCard(
 }
 
 @Composable
-fun StatRow(label: String, value: String, subtitle: String? = null) {
+fun StatRow(
+    label: String,
+    value: String,
+    subtitle: String? = null,
+    labelIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (labelIcon != null) {
+                    Icon(
+                        imageVector = labelIcon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Text(
                 text = value,
                 style = MaterialTheme.typography.bodySmall,

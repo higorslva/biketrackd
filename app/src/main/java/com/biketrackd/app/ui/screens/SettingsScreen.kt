@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -949,6 +950,13 @@ fun SettingsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                         },
                         modifier = Modifier.align(Alignment.End),
                     ) {
+                        if (saved) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp).padding(end = 4.dp),
+                            )
+                        }
                         Text(
                             if (saved) stringResource(R.string.label_gh_saved)
                             else stringResource(R.string.btn_save)

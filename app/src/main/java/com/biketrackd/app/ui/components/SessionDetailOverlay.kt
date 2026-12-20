@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -261,6 +262,7 @@ private fun SessionStatsCard(
             StatRow(
                 stringResource(R.string.stat_max_speed),
                 UnitFormatter.formatSpeed(session.maxSpeed, unitSystem),
+                labelIcon = Icons.Default.Speed,
             )
             Spacer(modifier = Modifier.height(6.dp))
             StatRow(

@@ -15,11 +15,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -559,6 +561,13 @@ fun GpsScreen(onMenuClick: () -> Unit, showMiniSpeedometer: Boolean = false, bur
                             contentColor = MaterialTheme.colorScheme.onSurface,
                         ),
                     ) {
+                        if (downloadProgress.status == DownloadProgress.Status.Completed) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp).padding(end = 4.dp),
+                            )
+                        }
                         Text(
                             text = stringResource(if (downloadProgress.status == DownloadProgress.Status.Completed) R.string.btn_saved_offline else R.string.btn_save_offline),
                             style = MaterialTheme.typography.labelLarge,

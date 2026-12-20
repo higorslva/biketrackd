@@ -31,8 +31,8 @@
     <string name="label_gps">GPS:</string>
     <string name="label_gps_ok">OK</string>
     <string name="desc_weather">Clima</string>
-    <string name="btn_end_session">\u23f9 ENCERRAR</string>
-    <string name="btn_start_session">\u25b6 INICIAR</string>
+    <string name="btn_end_session">ENCERRAR</string>
+    <string name="btn_start_session">INICIAR</string>
     <string name="desc_clock">Hora</string>
 
     <!-- Speedometer labels -->
@@ -71,7 +71,7 @@
     <string name="stat_avg_speed">M\u00e9dia Geral</string>
     <string name="section_records">Recordes Pessoais</string>
     <string name="stat_best_distance">\ud83d\udd25 Maior Dist\u00e2ncia</string>
-    <string name="stat_best_time">\u23f1  Mais Tempo</string>
+    <string name="stat_best_time">Mais Tempo</string>
     <string name="stat_best_avg">\ud83d\udcc8 Melhor M\u00e9dia</string>
     <string name="stat_best_max_speed">\ud83d\ude80 Maior Vel. M\u00e1x.</string>
     <string name="stat_avg_distance">M\u00e9dia Dist./Sess\u00e3o</string>
@@ -107,7 +107,7 @@
     <string name="dialog_delete_message">Esta a\u00e7\u00e3o n\u00e3o pode ser desfeita.</string>
     <string name="label_record_on">em %s</string>
     <string name="section_distance_week">Dist\u00e2ncia por Semana</string>
-    <string name="stat_max_speed">\u26a1 Vel. M\u00e1x.</string>
+    <string name="stat_max_speed">Vel. M\u00e1x.</string>
     <string name="btn_delete">Apagar</string>
     <string name="section_distance_month">Dist\u00e2ncia por M\u00eas</string>
     <string name="btn_toggle_monthly">Mensal</string>
@@ -140,7 +140,7 @@
     <string name="section_gh">Rotas GraphHopper</string>
     <string name="label_gh_desc">Chave da API para navega\u00e7\u00e3o A\u2192B (graphhopper.com)</string>
     <string name="label_gh_api_key">Chave da API GraphHopper</string>
-    <string name="label_gh_saved">Salvo \u2713</string>
+    <string name="label_gh_saved">Salvo</string>
     <string name="dialog_gh_no_key_title">Chave da API necess\u00e1ria</string>
     <string name="dialog_gh_no_key_message">Para usar rotas A\u2192B, cadastre-se em graphhopper.com e adicione sua chave de API nas Configura\u00e7\u00f5es.</string>
     <string name="btn_sign_up">Cadastrar</string>
@@ -166,7 +166,7 @@
     <string name="btn_tracar_rota">TRA\u00c7AR ROTA</string>
     <string name="btn_following">SEGUINDO</string>
     <string name="btn_follow">SEGUIR</string>
-    <string name="btn_saved_offline">\u2713 Salvo</string>
+    <string name="btn_saved_offline">Salvo</string>
     <string name="btn_save_offline">Salvar offline</string>
     <string name="dialog_download_title">Baixar mapa offline</string>
     <string name="dialog_download_message">Baixar tiles vectoriais de zoom 10 a 15 num raio de 40km ao redor da sua posi\u00e7\u00e3o atual?\n\nRecomendado: use Wi-Fi. Mapas vectoriais s\u00e3o 5-10x menores que raster.</string>

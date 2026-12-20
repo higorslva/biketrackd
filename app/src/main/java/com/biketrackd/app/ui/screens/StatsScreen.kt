@@ -22,6 +22,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -455,7 +457,8 @@ fun StatsScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     StatRow(stringResource(R.string.stat_best_time),
                         bestDurStr,
-                        subtitle = bestDurationSession?.let { stringResource(R.string.label_record_on, dateLabel(it.timestamp)) })
+                        subtitle = bestDurationSession?.let { stringResource(R.string.label_record_on, dateLabel(it.timestamp)) },
+                        labelIcon = Icons.Default.Timer)
                     Spacer(modifier = Modifier.height(6.dp))
                     StatRow(stringResource(R.string.stat_best_avg),
                         UnitFormatter.formatSpeed(bestAvg, unitSystem),
@@ -539,7 +542,11 @@ fun StatsScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         StatRow(stringResource(R.string.stat_avg_speed), UnitFormatter.formatSpeed(s.avgSpeed, unitSystem))
                         Spacer(modifier = Modifier.height(4.dp))
-                        StatRow(stringResource(R.string.stat_max_speed), UnitFormatter.formatSpeed(s.maxSpeed, unitSystem))
+                        StatRow(
+                            stringResource(R.string.stat_max_speed),
+                            UnitFormatter.formatSpeed(s.maxSpeed, unitSystem),
+                            labelIcon = Icons.Default.Speed,
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                         StatRow(stringResource(R.string.stat_total_time), "${mins}min")
                     }
