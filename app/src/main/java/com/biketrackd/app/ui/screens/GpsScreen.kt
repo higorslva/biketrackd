@@ -78,7 +78,13 @@ import org.maplibre.geojson.LineString
 import org.maplibre.geojson.Point
 
 @Composable
-fun GpsScreen(onMenuClick: () -> Unit, showMiniSpeedometer: Boolean = false, burnInDimmed: Boolean = false) {
+fun GpsScreen(
+    onMenuClick: () -> Unit,
+    showMiniSpeedometer: Boolean = false,
+    burnInDimmed: Boolean = false,
+    batteryLevel: Int = -1,
+    isBatteryCharging: Boolean = false,
+) {
     val state by LocationRepository.state.collectAsState()
     val downloadProgress by MapOfflineManager.progress.collectAsState()
 
@@ -592,14 +598,24 @@ fun GpsScreen(onMenuClick: () -> Unit, showMiniSpeedometer: Boolean = false, bur
                     Box(modifier = Modifier.weight(0.65f)) {
                         mapContent(Modifier.fillMaxSize())
                     }
-                    MiniSpeedometerContent(Modifier.weight(0.35f), isPortrait = true)
+                    MiniSpeedometerContent(
+                        Modifier.weight(0.35f),
+                        isPortrait = true,
+                        batteryLevel = batteryLevel,
+                        isBatteryCharging = isBatteryCharging,
+                    )
                 }
             } else {
                 Row(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.weight(0.65f)) {
                         mapContent(Modifier.fillMaxSize())
                     }
-                    MiniSpeedometerContent(Modifier.weight(0.35f), isPortrait = false)
+                    MiniSpeedometerContent(
+                        Modifier.weight(0.35f),
+                        isPortrait = false,
+                        batteryLevel = batteryLevel,
+                        isBatteryCharging = isBatteryCharging,
+                    )
                 }
             }
         }

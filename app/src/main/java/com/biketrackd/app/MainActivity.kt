@@ -267,6 +267,8 @@ class MainActivity : ComponentActivity() {
                                         onMenuClick = { showSidebar = true },
                                         showMiniSpeedometer = showMiniSpeedometer,
                                         burnInDimmed = burnInDimmed,
+                                        batteryLevel = batteryLevel,
+                                        isBatteryCharging = isBatteryCharging,
                                     )
                                     Screen.SPEEDOMETER -> SpeedometerScreen(
                                         onMenuClick = { showSidebar = true },

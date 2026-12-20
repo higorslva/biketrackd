@@ -56,7 +56,12 @@ import com.biketrackd.app.ui.theme.TextSecondary
 import com.biketrackd.app.weather.WeatherRepository
 
 @Composable
-fun MiniSpeedometerContent(modifier: Modifier = Modifier, isPortrait: Boolean = true) {
+fun MiniSpeedometerContent(
+    modifier: Modifier = Modifier,
+    isPortrait: Boolean = true,
+    batteryLevel: Int = -1,
+    isBatteryCharging: Boolean = false,
+) {
     val state by LocationRepository.state.collectAsState()
     val maxSpeedArc by LocationRepository.maxSpeedArc.collectAsState()
     val weather by WeatherRepository.weather.collectAsState()
@@ -95,7 +100,7 @@ fun MiniSpeedometerContent(modifier: Modifier = Modifier, isPortrait: Boolean = 
             Spacer(modifier = Modifier.width(8.dp))
 
             Box(modifier = Modifier.weight(0.5f).fillMaxHeight()) {
-                StatsColumn(state, unitSystem, weather)
+                StatsColumn(state, unitSystem, weather, batteryLevel, isBatteryCharging)
             }
         }
     } else {
@@ -113,7 +118,7 @@ fun MiniSpeedometerContent(modifier: Modifier = Modifier, isPortrait: Boolean = 
             Spacer(modifier = Modifier.height(8.dp))
 
             Box(modifier = Modifier.weight(0.5f).fillMaxWidth()) {
-                StatsColumn(state, unitSystem, weather)
+                StatsColumn(state, unitSystem, weather, batteryLevel, isBatteryCharging)
             }
         }
     }
@@ -201,6 +206,8 @@ private fun StatsColumn(
     state: com.biketrackd.app.location.LocationState,
     unitSystem: com.biketrackd.app.data.UnitPreferences.UnitSystem,
     weather: com.biketrackd.app.weather.WeatherData?,
+    batteryLevel: Int,
+    isBatteryCharging: Boolean,
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -244,6 +251,25 @@ private fun StatsColumn(
                     .size(12.dp)
                     .clip(CircleShape)
                     .background(if (state.hasFix) GpsFix else GpsNoFix),
+            )
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "BAT",
+                style = MaterialTheme.typography.labelSmall,
+                color = TextSecondary,
+                modifier = Modifier.width(20.dp),
+            )
+            BatteryGauge(
+                level = batteryLevel,
+                isCharging = isBatteryCharging,
+                modifier = Modifier.size(32.dp),
+                strokeWidth = 4.dp,
+                valueSize = 9,
             )
         }
     }
