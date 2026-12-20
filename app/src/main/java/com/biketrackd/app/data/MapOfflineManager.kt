@@ -25,6 +25,7 @@ object MapOfflineManager {
     private const val MAX_ZOOM = 15.0
     const val OPENFREEMAP_STYLE = "https://tiles.openfreemap.org/styles/liberty"
     private const val STYLE_CACHE_FILE = "map_style.json"
+    const val OSM_ATTRIBUTION = "\u00a9 OpenStreetMap contributors"
 
     private const val PREFS_NAME = "maplibre_offline_meta"
 
@@ -159,6 +160,19 @@ object MapOfflineManager {
         val createdAt: Long,
     )
 
+    /**
+     * Makes sure a style with the OpenStreetMap attribution is cached, so the
+     * MapLibre attribution button always carries the credit (also offline).
+     */
+    suspend fun ensureStyleCached(context: Context) {
+        withContext(Dispatchers.IO) {
+            val file = java.io.File(context.cacheDir, STYLE_CACHE_FILE)
+            if (!file.exists() || file.length() == 0L) {
+                fetchStyleJson(context)
+            }
+        }
+    }
+
     fun getCachedStyleJson(context: Context): String? {
         return try {
             val file = java.io.File(context.cacheDir, STYLE_CACHE_FILE)
@@ -173,8 +187,34 @@ object MapOfflineManager {
             val json = java.net.URL(OPENFREEMAP_STYLE).openStream()
                 .bufferedReader().use { it.readText() }
             val file = java.io.File(context.cacheDir, STYLE_CACHE_FILE)
-            file.writeText(json)
+            file.writeText(withAttribution(json))
         } catch (_: Exception) {
+        }
+    }
+
+    /**
+     * The OpenFreeMap style does not declare any attribution, so the
+     * OpenStreetMap credit required by the ODbL would never be shown.
+     * Adding it to the sources makes the MapLibre attribution button and
+     * the offline maps carry the credit as well.
+     */
+    private fun withAttribution(styleJson: String): String {
+        return try {
+            val style = org.json.JSONObject(styleJson)
+            val sources = style.optJSONObject("sources")
+            if (sources != null) {
+                val names = sources.keys()
+                while (names.hasNext()) {
+                    val name = names.next()
+                    val source = sources.optJSONObject(name) ?: continue
+                    if (source.optString("url").isNotEmpty()) {
+                        source.put("attribution", OSM_ATTRIBUTION)
+                    }
+                }
+            }
+            style.toString()
+        } catch (_: Exception) {
+            styleJson
         }
     }
 }

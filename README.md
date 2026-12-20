@@ -121,6 +121,20 @@ The data, location, and weather layers are fully decoupled from the UI — the s
 
 Requires Android SDK 34, Kotlin 1.9.22, Compose BOM 2024.06.00.
 
+## Attribution
+
+This app uses OpenStreetMap data, which is licensed under the
+[Open Database License (ODbL)](https://www.openstreetmap.org/copyright).
+
+- **Map data** — © OpenStreetMap contributors
+- **Map tiles and style** — [OpenFreeMap](https://openfreemap.org/)
+- **Routing** — [GraphHopper](https://graphhopper.com/)
+- **City search** — [Nominatim](https://nominatim.org/), a service of the
+  OpenStreetMap Foundation
+
+The OpenStreetMap credit is displayed on every map and can be tapped to open
+the licence information.
+
 ## License
 
-MIT
+The BikeTrackd source code is licensed under the MIT License.

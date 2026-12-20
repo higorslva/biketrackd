@@ -372,6 +372,9 @@ private fun SessionTrailMap(
 
                     getMapAsync { map ->
                         map.uiSettings.apply {
+                            // The app renders its own always-visible OpenStreetMap
+                            // credit in the map corner, so the built-in button
+                            // (which would overlap it) is disabled.
                             isAttributionEnabled = false
                             isLogoEnabled = false
                         }
@@ -404,6 +407,12 @@ private fun SessionTrailMap(
                     }
                 }
             },
+        )
+
+        MapAttribution(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 4.dp, bottom = 4.dp),
         )
     }
 }

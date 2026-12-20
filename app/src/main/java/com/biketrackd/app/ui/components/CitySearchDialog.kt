@@ -97,6 +97,10 @@ fun CitySearchDialog(
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                MapAttribution(modifier = Modifier.fillMaxWidth())
             }
         },
         confirmButton = {

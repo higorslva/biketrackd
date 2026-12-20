@@ -59,6 +59,7 @@ import com.biketrackd.app.data.UnitFormatter
 import com.biketrackd.app.data.UnitPreferences
 import com.biketrackd.app.location.LocationRepository
 import com.biketrackd.app.ui.components.DownloadDialog
+import com.biketrackd.app.ui.components.MapAttribution
 import com.biketrackd.app.ui.components.MiniSpeedometerContent
 import com.biketrackd.app.ui.theme.Green500
 import kotlinx.coroutines.delay
@@ -201,6 +202,10 @@ fun GpsScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        MapOfflineManager.ensureStyleCached(context)
+    }
+
     val mapContent: @Composable (Modifier) -> Unit = { boxModifier ->
         Box(modifier = boxModifier.graphicsLayer { clip = true }) {
             AndroidView(
@@ -217,6 +222,9 @@ fun GpsScreen(
 
                         getMapAsync { map ->
                             map.uiSettings.apply {
+                                // The app renders its own always-visible OpenStreetMap
+                                // credit in the map corner, so the built-in button
+                                // (which would overlap it) is disabled.
                                 isAttributionEnabled = false
                                 isLogoEnabled = false
                             }
@@ -481,7 +489,7 @@ fun GpsScreen(
                     Column(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
-                            .padding(12.dp)
+                            .padding(start = 12.dp, bottom = 36.dp)
                             .alpha(routeDimAlpha),
                     ) {
                         Button(
@@ -580,7 +588,14 @@ fun GpsScreen(
                         )
                     }
                 }
+
             }
+
+            MapAttribution(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 4.dp, bottom = 4.dp),
+            )
         }
     }
 

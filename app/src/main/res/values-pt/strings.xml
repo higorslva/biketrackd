@@ -159,6 +159,12 @@
     <string name="about_version">Vers\u00e3o %s</string>
     <string name="about_license">Licenciado sob MIT</string>
     <string name="about_fonts">Fonte: Manrope (SIL Open Font License 1.1)</string>
+    <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
+    <string name="about_data_licenses">Licen\u00e7as de dados</string>
+    <string name="about_credit_osm">Dados do mapa \u00a9 OpenStreetMap contributors (ODbL)</string>
+    <string name="about_credit_openfreemap">Tiles e estilo do mapa por OpenFreeMap</string>
+    <string name="about_credit_graphhopper">Rotas por GraphHopper</string>
+    <string name="about_credit_nominatim">Busca de cidades por Nominatim</string>
     <string name="desc_delete">Apagar</string>
     <string name="label_session_card">M\u00e9dia %1$.1f km/h  Max %2$.0f km/h  %3$d min</string>
     <string name="toast_export_error">Erro ao exportar</string>

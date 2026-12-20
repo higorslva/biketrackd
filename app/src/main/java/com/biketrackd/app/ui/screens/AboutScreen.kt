@@ -3,6 +3,8 @@ package com.biketrackd.app.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -28,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.biketrackd.app.R
+import com.biketrackd.app.ui.components.OSM_COPYRIGHT_URL
 import com.biketrackd.app.ui.components.ScreenHeader
 
 @Composable
@@ -47,9 +50,9 @@ fun AboutScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
     ) {
         Icon(
             painter = painterResource(R.mipmap.ic_launcher_foreground),
@@ -127,6 +130,66 @@ fun AboutScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            ),
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = stringResource(R.string.about_data_licenses),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                CreditLink(
+                    label = stringResource(R.string.about_credit_osm),
+                    url = OSM_COPYRIGHT_URL,
+                )
+                CreditLink(
+                    label = stringResource(R.string.about_credit_openfreemap),
+                    url = "https://openfreemap.org/",
+                )
+                CreditLink(
+                    label = stringResource(R.string.about_credit_graphhopper),
+                    url = "https://graphhopper.com/",
+                )
+                CreditLink(
+                    label = stringResource(R.string.about_credit_nominatim),
+                    url = "https://nominatim.org/",
+                )
+            }
+        }
     }
     }
+}
+
+@Composable
+private fun CreditLink(label: String, url: String) {
+    val context = LocalContext.current
+    Text(
+        text = label,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.Medium,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                context.startActivity(intent)
+            }
+            .padding(vertical = 3.dp),
+    )
 }
