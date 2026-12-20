@@ -1,0 +1,5 @@
+- Reproducible build fix for F-Droid (stable R8 ServiceLoader handling)
+- Instrument cluster dashboard layout
+- Bike battery shown as a circular gauge in the GPS split panel
+- Unicode symbols replaced with vector icons
+- Manrope typography across the app

@@ -1,0 +1,5 @@
+- Correção de build reproduzível para o F-Droid (ServiceLoader do R8 estabilizado)
+- Layout de painel de instrumentos
+- Bateria da bicicleta exibida como medidor circular no painel GPS dividido
+- Símbolos unicode substituídos por ícones vetoriais
+- Tipografia Manrope em todo o app
