@@ -1,5 +1,5 @@
--keep class org.maplibre.android.** { *; }
--dontwarn org.maplibre.android.**
+-keep class com.mapbox.mapboxsdk.** { *; }
+-dontwarn com.mapbox.mapboxsdk.**
 -dontwarn com.mapbox.**
 -keep class androidx.room.** { *; }
 

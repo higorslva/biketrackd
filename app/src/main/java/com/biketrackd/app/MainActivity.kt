@@ -81,7 +81,7 @@ import com.biketrackd.app.ui.theme.GpsOssTheme
 import com.biketrackd.app.weather.WeatherRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.maplibre.android.MapLibre
+import com.mapbox.mapboxsdk.Mapbox
 
 class MainActivity : ComponentActivity() {
 
@@ -130,7 +130,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         pendingGpxUri = gpxUriFromIntent(intent)
 
-        MapLibre.getInstance(this)
+        Mapbox.getInstance(this)
 
         LocationRepository.init(this)
         DeviceThermalManager.init(this)

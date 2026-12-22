@@ -64,19 +64,19 @@ import com.biketrackd.app.ui.components.MiniSpeedometerContent
 import com.biketrackd.app.ui.theme.Green500
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.maplibre.android.camera.CameraPosition
-import org.maplibre.android.camera.CameraUpdateFactory
-import org.maplibre.android.geometry.LatLng
-import org.maplibre.android.maps.MapView
-import org.maplibre.android.maps.Style
-import org.maplibre.android.style.layers.LineLayer
-import org.maplibre.android.style.layers.Property
-import org.maplibre.android.style.layers.PropertyFactory
-import org.maplibre.android.style.layers.SymbolLayer
-import org.maplibre.android.style.sources.GeoJsonSource
-import org.maplibre.geojson.Feature
-import org.maplibre.geojson.LineString
-import org.maplibre.geojson.Point
+import com.mapbox.mapboxsdk.camera.CameraPosition
+import com.mapbox.mapboxsdk.camera.CameraUpdateFactory
+import com.mapbox.mapboxsdk.geometry.LatLng
+import com.mapbox.mapboxsdk.maps.MapView
+import com.mapbox.mapboxsdk.maps.Style
+import com.mapbox.mapboxsdk.style.layers.LineLayer
+import com.mapbox.mapboxsdk.style.layers.Property
+import com.mapbox.mapboxsdk.style.layers.PropertyFactory
+import com.mapbox.mapboxsdk.style.layers.SymbolLayer
+import com.mapbox.mapboxsdk.style.sources.GeoJsonSource
+import com.mapbox.geojson.Feature
+import com.mapbox.geojson.LineString
+import com.mapbox.geojson.Point
 
 @Composable
 fun GpsScreen(
@@ -103,7 +103,7 @@ fun GpsScreen(
         label = "routeDim",
     )
     var lastResetCount by remember { mutableStateOf(0) }
-    var mapStateRef by remember { mutableStateOf<MapLibreMapState?>(null) }
+    var mapStateRef by remember { mutableStateOf<MapboxMapState?>(null) }
     var mapViewRef by remember { mutableStateOf<MapView?>(null) }
     var destination by remember { mutableStateOf<LatLng?>(null) }
     var routeInfo by remember { mutableStateOf<RouteInfo?>(null) }
@@ -128,7 +128,7 @@ fun GpsScreen(
             )
         } else {
             ms.style.getSourceAs<GeoJsonSource>("trail")?.setGeoJson(
-                org.maplibre.geojson.FeatureCollection.fromFeatures(emptyList()),
+                com.mapbox.geojson.FeatureCollection.fromFeatures(emptyList()),
             )
         }
     }
@@ -297,7 +297,7 @@ fun GpsScreen(
                                     },
                                 )
 
-                                mapStateRef = MapLibreMapState(map, style)
+                                mapStateRef = MapboxMapState(map, style)
                             }
 
                             if (!cachedStyleFile.exists()) {
@@ -347,7 +347,7 @@ fun GpsScreen(
                         )
                     } else {
                         style.getSourceAs<GeoJsonSource>("trail")?.setGeoJson(
-                            org.maplibre.geojson.FeatureCollection.fromFeatures(emptyList()),
+                            com.mapbox.geojson.FeatureCollection.fromFeatures(emptyList()),
                         )
                     }
 
@@ -698,8 +698,8 @@ fun GpsScreen(
     )
 }
 
-private class MapLibreMapState(
-    val map: org.maplibre.android.maps.MapLibreMap,
+private class MapboxMapState(
+    val map: com.mapbox.mapboxsdk.maps.MapboxMap,
     val style: Style,
 )
 

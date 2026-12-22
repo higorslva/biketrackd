@@ -1,6 +1,6 @@
 package com.biketrackd.app.data
 
-import org.maplibre.android.geometry.LatLng
+import com.mapbox.mapboxsdk.geometry.LatLng
 
 data class RouteInfo(
     val distanceMeters: Double,

@@ -3,7 +3,7 @@ package com.biketrackd.app.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import org.maplibre.android.geometry.LatLng
+import com.mapbox.mapboxsdk.geometry.LatLng
 import java.net.URL
 
 object GraphHopperClient {
