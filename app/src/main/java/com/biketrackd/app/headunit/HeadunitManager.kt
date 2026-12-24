@@ -57,6 +57,28 @@ object HeadunitManager {
     }
 
     /**
+     * Opens another app. In kiosk mode the lock task is released first so the
+     * app is allowed to start; [com.biketrackd.app.MainActivity] re-enters kiosk
+     * in onResume when the user comes back.
+     */
+    fun launchApp(activity: Activity, packageName: String): Boolean {
+        val launchIntent = activity.packageManager.getLaunchIntentForPackage(packageName)
+            ?: return false
+        if (isKioskActive(activity)) {
+            try {
+                activity.stopLockTask()
+            } catch (_: Exception) {
+            }
+        }
+        return try {
+            activity.startActivity(launchIntent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
      * Makes BikeTrackd the default home app without the system chooser.
      * Returns false when the app is not the device owner (the user then has
      * to pick it in the Android home settings).

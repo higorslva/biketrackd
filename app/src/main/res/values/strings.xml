@@ -4,6 +4,15 @@
     <string name="app_name">BikeTrackd</string>
 
     <!-- Sidebar -->
+    <string name="desc_sidebar_apps">APPS</string>
+    <string name="screen_apps">Apps</string>
+    <string name="label_no_apps">No apps found</string>
+    <string name="section_apps">Apps</string>
+    <string name="label_grid_size_desc">Icon grid size in the apps launcher.</string>
+    <string name="label_grid_small">Small</string>
+    <string name="label_grid_medium">Medium</string>
+    <string name="label_grid_large">Large</string>
+    <string name="label_grid_larger">Larger</string>
     <string name="desc_sidebar_stats">STATS</string>
     <string name="desc_sidebar_gps">GPS</string>
     <string name="desc_sidebar_panel">DASHBOARD</string>

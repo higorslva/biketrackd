@@ -69,6 +69,7 @@ import com.biketrackd.app.ui.screens.LandingScreen
 import com.biketrackd.app.ui.screens.MaintenanceScreen
 import com.biketrackd.app.ui.screens.SettingsScreen
 import com.biketrackd.app.ui.screens.SpeedometerScreen
+import com.biketrackd.app.ui.screens.AppsScreen
 import com.biketrackd.app.ui.screens.AboutScreen
 import com.biketrackd.app.ui.screens.StatsScreen
 import com.biketrackd.app.ui.theme.GpsOssTheme
@@ -313,6 +314,7 @@ class MainActivity : ComponentActivity() {
                                         isBatteryCharging = isBatteryCharging,
                                         wornCritical = wornCritical,
                                     )
+                                    Screen.APPS -> AppsScreen()
                                     Screen.BIKES -> BikesScreen()
                                     Screen.MAINTENANCE -> MaintenanceScreen()
                                     Screen.STATISTICS -> StatsScreen(

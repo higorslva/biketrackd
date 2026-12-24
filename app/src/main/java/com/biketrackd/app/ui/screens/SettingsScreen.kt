@@ -54,6 +54,7 @@ import com.biketrackd.app.data.OfflineMapManager
 import com.biketrackd.app.data.OrientationPreferences
 import com.biketrackd.app.data.OrientationPreferences.Orientation
 import com.biketrackd.app.data.SpeedLimitPreferences
+import com.biketrackd.app.data.AppsGridPreferences
 import com.biketrackd.app.data.AppDatabase
 import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
@@ -585,6 +586,69 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
+                    }
+                }
+            }
+        }
+
+        // === Apps section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_apps),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            var appsGridSize by remember { mutableStateOf(AppsGridPreferences.get(context)) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = stringResource(R.string.label_grid_size_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                    AppsGridPreferences.GridSize.entries.forEach { size ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    appsGridSize = size
+                                    AppsGridPreferences.set(context, size)
+                                },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(
+                                selected = appsGridSize == size,
+                                onClick = {
+                                    appsGridSize = size
+                                    AppsGridPreferences.set(context, size)
+                                },
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            )
+                            Text(
+                                text = stringResource(appsGridSizeLabel(size)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
             }
@@ -1413,6 +1477,13 @@ private fun OfflineMapCard(
             }
         }
     }
+}
+
+private fun appsGridSizeLabel(size: AppsGridPreferences.GridSize): Int = when (size) {
+    AppsGridPreferences.GridSize.SMALL -> R.string.label_grid_small
+    AppsGridPreferences.GridSize.MEDIUM -> R.string.label_grid_medium
+    AppsGridPreferences.GridSize.LARGE -> R.string.label_grid_large
+    AppsGridPreferences.GridSize.LARGER -> R.string.label_grid_larger
 }
 
 private fun downloadMapForCity(
