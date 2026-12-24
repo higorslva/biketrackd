@@ -8,14 +8,16 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -40,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -601,43 +602,38 @@ fun GpsScreen(
         }
     }
 
-    var isPortrait by remember { mutableStateOf(true) }
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val isPortrait = maxHeight > maxWidth
+        val mapWidth = if (showMiniSpeedometer && !isPortrait) maxWidth * 0.65f else maxWidth
+        val mapHeight = if (showMiniSpeedometer && isPortrait) maxHeight * 0.65f else maxHeight
 
-    if (showMiniSpeedometer) {
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .onSizeChanged { size ->
-                isPortrait = size.height > size.width
-            }
+        Box(
+            modifier = Modifier
+                .width(mapWidth)
+                .height(mapHeight)
+                .align(Alignment.TopStart),
         ) {
-            if (isPortrait) {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    Box(modifier = Modifier.weight(0.65f)) {
-                        mapContent(Modifier.fillMaxSize())
-                    }
-                    MiniSpeedometerContent(
-                        Modifier.weight(0.35f),
-                        isPortrait = true,
-                        batteryLevel = batteryLevel,
-                        isBatteryCharging = isBatteryCharging,
-                    )
-                }
-            } else {
-                Row(modifier = Modifier.fillMaxSize()) {
-                    Box(modifier = Modifier.weight(0.65f)) {
-                        mapContent(Modifier.fillMaxSize())
-                    }
-                    MiniSpeedometerContent(
-                        Modifier.weight(0.35f),
-                        isPortrait = false,
-                        batteryLevel = batteryLevel,
-                        isBatteryCharging = isBatteryCharging,
-                    )
-                }
-            }
+            mapContent(Modifier.fillMaxSize())
         }
-    } else {
-        mapContent(Modifier.fillMaxSize())
+
+        if (showMiniSpeedometer) {
+            MiniSpeedometerContent(
+                modifier = if (isPortrait) {
+                    Modifier
+                        .fillMaxWidth()
+                        .height(maxHeight * 0.35f)
+                        .align(Alignment.BottomCenter)
+                } else {
+                    Modifier
+                        .width(maxWidth * 0.35f)
+                        .height(maxHeight)
+                        .align(Alignment.CenterEnd)
+                },
+                isPortrait = isPortrait,
+                batteryLevel = batteryLevel,
+                isBatteryCharging = isBatteryCharging,
+            )
+        }
     }
 
     if (showDownloadConfirm && state.hasFix) {
