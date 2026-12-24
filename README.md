@@ -121,6 +121,28 @@ The data, location, and weather layers are fully decoupled from the UI — the s
 
 Requires Android SDK 34, Kotlin 1.9.22, Compose BOM 2024.06.00.
 
+## Headunit mode
+
+BikeTrackd can run as a dedicated dashboard (headunit) device:
+
+- **Home app** — the app is a valid Android launcher, so the device can boot
+  straight into it (Android Settings → Default apps → Home app → BikeTrackd)
+- **Kiosk mode** — lock the app in the foreground (Settings → Headunit →
+  "Kiosk mode"). Without device owner this uses Android screen pinning;
+  for a full kiosk (no exit gesture) the app must be the device owner:
+
+  ```
+  adb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver
+  ```
+
+  This command requires a device without accounts (run it before completing
+  the setup wizard on a fresh device) — use a dedicated device for a full
+  kiosk setup. Removing the device owner afterwards requires a factory reset,
+  since `dpm remove-active-admin` only works for test-only apps.
+
+- **Auto-open** — the last selected bike is remembered and the app starts
+  directly on the dashboard (Panels) instead of the bike selection screen
+
 ## Attribution
 
 This app uses OpenStreetMap data, which is licensed under the

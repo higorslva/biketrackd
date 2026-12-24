@@ -56,10 +56,12 @@ import com.biketrackd.app.data.AppDatabase
 import com.biketrackd.app.R
 import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
+import com.biketrackd.app.data.HeadunitPreferences
 import com.biketrackd.app.data.LanguagePreferences
 import com.biketrackd.app.data.OrientationPreferences
 import com.biketrackd.app.data.PedalSession
 import com.biketrackd.app.data.ThemePreferences
+import com.biketrackd.app.headunit.HeadunitManager
 import com.biketrackd.app.location.DeviceThermalManager
 import com.biketrackd.app.location.LocationRepository
 import com.biketrackd.app.location.LocationService
@@ -137,6 +139,10 @@ class MainActivity : ComponentActivity() {
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
+        if (HeadunitPreferences.isKioskEnabled(this)) {
+            HeadunitManager.enterKiosk(this)
+        }
+
         val orientation = OrientationPreferences.get(this)
         requestedOrientation = when (orientation) {
             OrientationPreferences.Orientation.AUTOMATIC ->
@@ -163,14 +169,19 @@ class MainActivity : ComponentActivity() {
                     themeMode = ThemePreferences.get(this@MainActivity),
                     burnInEnabled = burnInPrefsEnabled && burnInDimText,
                 ) {
-                    var currentScreen by androidx.compose.runtime.remember {
-                    androidx.compose.runtime.mutableStateOf(Screen.LANDING)
+                val lastBikeId = androidx.compose.runtime.remember {
+                    HeadunitPreferences.getLastBikeId(this@MainActivity)
+                }
+                var currentScreen by androidx.compose.runtime.remember {
+                    androidx.compose.runtime.mutableStateOf(
+                        if (lastBikeId != null) Screen.SPEEDOMETER else Screen.LANDING
+                    )
                 }
                 var pendingSession by androidx.compose.runtime.remember {
                     mutableStateOf<SessionSummary?>(null)
                 }
                 var selectedBikeId by androidx.compose.runtime.remember {
-                    mutableStateOf<Long?>(null)
+                    mutableStateOf<Long?>(lastBikeId)
                 }
                 var showSidebar by androidx.compose.runtime.remember {
                     mutableStateOf(false)
@@ -182,7 +193,8 @@ class MainActivity : ComponentActivity() {
                 val bikeDao = remember {
                     AppDatabase.getInstance(this@MainActivity).bikeDao()
                 }
-                val bikes by bikeDao.getAllFlow().collectAsState(initial = emptyList())
+                val bikesState by bikeDao.getAllFlow().collectAsState(initial = null)
+                val bikes = bikesState ?: emptyList()
                 val partDao = remember {
                     AppDatabase.getInstance(this@MainActivity).maintenancePartDao()
                 }
@@ -199,9 +211,10 @@ class MainActivity : ComponentActivity() {
                         showSidebar = false
                     }
                 }
-                LaunchedEffect(bikes, selectedBikeId) {
-                    if (selectedBikeId != null && bikes.none { it.id == selectedBikeId }) {
+                LaunchedEffect(bikesState, selectedBikeId) {
+                    if (bikesState != null && selectedBikeId != null && bikes.none { it.id == selectedBikeId }) {
                         selectedBikeId = null
+                        HeadunitPreferences.setLastBikeId(this@MainActivity, null)
                         if (currentScreen in setOf(Screen.GPS, Screen.SPEEDOMETER, Screen.MAINTENANCE, Screen.STATISTICS)) {
                             currentScreen = Screen.LANDING
                         }
@@ -253,6 +266,7 @@ class MainActivity : ComponentActivity() {
                                                 ).show()
                                             } else {
                                                 selectedBikeId = bike.id
+                                                HeadunitPreferences.setLastBikeId(this@MainActivity, bike.id)
                                                 currentScreen = if (pendingGpxUri != null) {
                                                     Screen.STATISTICS
                                                 } else {

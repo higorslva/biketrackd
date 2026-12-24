@@ -160,6 +160,16 @@
     <string name="about_license">Licenciado sob MIT</string>
     <string name="about_fonts">Fonte: Manrope (SIL Open Font License 1.1)</string>
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
+    <!-- Headunit -->
+    <string name="section_headunit">Headunit</string>
+    <string name="label_headunit_kiosk">Modo quiosque</string>
+    <string name="label_headunit_kiosk_desc">Trava o aparelho no BikeTrackd ao iniciar.</string>
+    <string name="label_headunit_not_owner">O quiosque total (sem gesto de sa\u00edda) exige device owner. O pin da tela ainda funciona.</string>
+    <string name="btn_headunit_help">Como ativar o quiosque total</string>
+    <string name="headunit_owner_command">Rode uma vez via adb num aparelho sem contas:\n\nadb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver\n\nUse um aparelho dedicado para o quiosque total.</string>
+    <string name="btn_headunit_set_home">Definir como app de in\u00edcio</string>
+    <string name="btn_headunit_restore_home">Restaurar o launcher do sistema</string>
+    <string name="btn_headunit_open_settings">Abrir configura\u00e7\u00f5es do Android</string>
     <string name="about_data_licenses">Licen\u00e7as de dados</string>
     <string name="about_credit_osm">Dados do mapa \u00a9 OpenStreetMap contributors (ODbL)</string>
     <string name="about_credit_openfreemap">Tiles e estilo do mapa por OpenFreeMap</string>

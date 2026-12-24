@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -31,6 +32,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -58,7 +60,9 @@ import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
 import com.biketrackd.app.data.DashboardPreferences
 import com.biketrackd.app.data.GraphHopperPreferences
+import com.biketrackd.app.data.HeadunitPreferences
 import com.biketrackd.app.data.LanguagePreferences
+import com.biketrackd.app.headunit.HeadunitManager
 import com.biketrackd.app.data.MapOfflineManager
 import com.biketrackd.app.data.PedalSession
 import com.biketrackd.app.data.ThemePreferences
@@ -585,6 +589,144 @@ fun SettingsScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
                         )
                     }
                 }
+            }
+        }
+
+        // === Headunit section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_headunit),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            val kioskEnabled = remember { mutableStateOf(HeadunitPreferences.isKioskEnabled(context)) }
+            val deviceOwner = remember { HeadunitManager.isDeviceOwner(context) }
+            var showKioskHelp by remember { mutableStateOf(false) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.label_headunit_kiosk),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_headunit_kiosk_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = kioskEnabled.value,
+                            onCheckedChange = { checked ->
+                                kioskEnabled.value = checked
+                                HeadunitPreferences.setKioskEnabled(context, checked)
+                                val activity = context as? Activity
+                                if (activity != null) {
+                                    if (checked) HeadunitManager.enterKiosk(activity)
+                                    else HeadunitManager.exitKiosk(activity)
+                                }
+                            },
+                        )
+                    }
+
+                    if (!deviceOwner) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(R.string.label_headunit_not_owner),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        TextButton(onClick = { showKioskHelp = true }) {
+                            Text(stringResource(R.string.btn_headunit_help))
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Button(
+                        onClick = {
+                            if (!HeadunitManager.setAsHome(context)) {
+                                HeadunitManager.openHomeSettings(context)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.btn_headunit_set_home))
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Button(
+                        onClick = {
+                            if (!HeadunitManager.restoreSystemHome(context)) {
+                                HeadunitManager.openHomeSettings(context)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.btn_headunit_restore_home))
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Button(
+                        onClick = { HeadunitManager.openSystemSettings(context) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.btn_headunit_open_settings))
+                    }
+                }
+            }
+
+            if (showKioskHelp) {
+                AlertDialog(
+                    onDismissRequest = { showKioskHelp = false },
+                    title = { Text(stringResource(R.string.section_headunit)) },
+                    text = { Text(stringResource(R.string.headunit_owner_command)) },
+                    confirmButton = {
+                        TextButton(onClick = { showKioskHelp = false }) {
+                            Text(stringResource(R.string.btn_ok))
+                        }
+                    },
+                )
             }
         }
 

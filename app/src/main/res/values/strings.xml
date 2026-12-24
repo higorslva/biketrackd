@@ -162,6 +162,16 @@
     <string name="about_license">Licensed under MIT</string>
     <string name="about_fonts">Font: Manrope (SIL Open Font License 1.1)</string>
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
+    <!-- Headunit -->
+    <string name="section_headunit">Headunit</string>
+    <string name="label_headunit_kiosk">Kiosk mode</string>
+    <string name="label_headunit_kiosk_desc">Lock the device to BikeTrackd when it starts.</string>
+    <string name="label_headunit_not_owner">Full kiosk (no exit gesture) needs device owner. Screen pinning still works.</string>
+    <string name="btn_headunit_help">How to enable full kiosk</string>
+    <string name="headunit_owner_command">Run this once with adb on a device without accounts:\n\nadb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver\n\nUse a dedicated device for full kiosk.</string>
+    <string name="btn_headunit_set_home">Set as home app</string>
+    <string name="btn_headunit_restore_home">Restore system launcher</string>
+    <string name="btn_headunit_open_settings">Open Android settings</string>
     <string name="about_data_licenses">Data licenses</string>
     <string name="about_credit_osm">Map data \u00a9 OpenStreetMap contributors (ODbL)</string>
     <string name="about_credit_openfreemap">Map tiles and style by OpenFreeMap</string>
