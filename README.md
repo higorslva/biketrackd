@@ -4,6 +4,8 @@
 
 # BikeTrackd
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 [![Made in Brazil](https://selo.feitonobrasil.dev.br/en/custom/1x.svg?feito=%23232324&b=%23009440&r=%23ffcb00&a=%23302681&s=%23ffcb00&i=%23009440&l=%23302681)](https://feitonobrasil.dev.br)
 
 A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + Material 3, MapLibre GL maps, and Room database.
@@ -13,22 +15,28 @@ A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + 
 ## Features
 
 - **Speedometer** — real-time speed with animated counter and color-coded indicator (green → orange → red)
+- **Dashboard** — two layouts (Standard and Instruments) with speed, battery, slope, altitude, time, distance, and clock
 - **GPS Map** — MapLibre GL map with trail tracking, follow mode, rotation (GPS + gestures), and offline tile download
 - **Navigation** — long-press any spot for an A→B route via GraphHopper, with auto-reroute while riding
-- **Session Recording** — start/stop sessions with distance, max/avg speed, duration; data persisted with Room
+- **Session Recording** — start/stop sessions with distance, max/avg speed, duration, elevation, and moving time; data persisted with Room
+- **GPX Import** — open a GPX file with the app to preview it, choose a bike, and import the session
+- **Session Detail** — fullscreen view with the track on the map, session stats, and GPX export
+- **Statistics** — session history, records, monthly chart, and per-bike summary
 - **GPX Export** — export any recorded session via share sheet
-- **Statistics** — records, monthly breakdown, and charts for your riding history
 - **Weather** — current temperature display via Open-Meteo API
 - **Offline Maps** — download tiles by city (search via Nominatim) or around your position (zoom 10–15, 40 km radius) via MapLibre OfflineManager
 - **Bikes & Maintenance** — track bikes and parts with wear percentage and maintenance warnings
+- **Apps Launcher** — grid of device apps with configurable icon size
 - **Battery Status** — built-in battery level indicator
 - **Unit System** — metric/imperial toggle with live conversion (km/h ↔ mph, m ↔ ft, °C ↔ °F)
 - **Orientation** — automatic, portrait, or landscape with optimized layouts
 - **Theme** — system, light, or dark (Material 3, green accent)
 - **Font Size** — adjustable UI text scale (0.7×–1.5×)
 - **Language** — system, Portuguese, or English
+- **Sidebar** — always visible or hidden (opened with the menu button)
 - **Burn-in Protection** — dimming options for bike dashboard use
 - **Backup & Restore** — export/import all data as a JSON file
+- **Headunit Mode** — home app (launcher), kiosk mode, and auto-open on the dashboard
 
 ## Tech Stack
 
@@ -45,47 +53,27 @@ A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + 
 
 ## Screens
 
+- **HOME (INÍCIO)** — ride bike selection and app settings shortcut
 - **GPS** — interactive map with trail overlay, follow/center button, rotation, offline download, and A→B navigation
-- **DASHBOARD (PAINEL)** — speedometer with GPS status, weather, battery, clock; dashboard warnings (BAT, ENG, GPS, TMP, MR) and session stats
+- **DASHBOARD (PAINEL)** — speedometer with GPS status, weather, battery, and clock; dashboard warnings (BAT, ENG, GPS, TMP, MR) and session stats; Standard and Instruments layouts
+- **APPS** — device app launcher with adjustable grid size
 - **BIKES** — manage bikes and parts with wear tracking
 - **MAINT. (MANUT.)** — parts list with wear alerts and maintenance suggestions
-- **STATS (ESTAT)** — session history with GPX export, records, and monthly stats
-- **SETTINGS (OPÇÕES)** — unit system, orientation, theme, font size, language, bike lane speed limit, burn-in protection, offline map management (list, delete, download by city), GraphHopper API key, and backup/restore
-- **ABOUT (SOBRE)** — app info and license
+- **STATS (ESTAT)** — session history with map detail, GPX export, records, and monthly chart
+- **SETTINGS (OPÇÕES)** — units, orientation, dashboard layout, apps grid, headunit/kiosk, theme, font size, language, bike lane speed limit, burn-in protection, offline maps, GraphHopper API key, and backup/restore
+- **ABOUT (SOBRE)** — app info, license, and credits
 
 ## Screenshots
 
-### Map & Navigation
-
-| Route map (landscape) | Route + Speedometer (landscape) |
+| Home | Dashboard |
 |---|---|
-| ![Route map landscape](docs/images/rota-gps-only-paisagem.png) | ![Route + speedometer landscape](docs/images/rota-gps-velo-paisagem.png) |
-
-| Map + Mini speedometer (portrait) | Map + Mini speedometer (landscape) |
-|---|---|
-| ![Map and speedometer portrait](docs/images/mapa-e-velocimetro-retrato.png) | ![Map and speedometer landscape](docs/images/mapa-e-velocimetro-paisagem.png) |
-
-### Speedometer
-
-| Portrait | Landscape | MR Warning |
-|---|---|---|
-| ![Speedometer portrait](docs/images/velocimetro-retrato.png) | ![Speedometer landscape](docs/images/velocimetro-paisagem.png) | ![MR warning](docs/images/velocimetro-alerta-mr-retrato.png) |
-
-### Bikes & Parts
-
-| Edit bike | Parts list | Add part |
-|---|---|---|
-| ![Edit bike](docs/images/editar-bike-retrato.png) | ![Parts list](docs/images/tela-peças-retrato.png) | ![Add part](docs/images/adicionar-peças-retrato.png) |
-
-| Edit part | Wear alert |
-|---|---|
-| ![Edit part](docs/images/editar-peça-retrato.png) | ![Wear alert](docs/images/alerta-peças-retrato.png) |
-
-### Settings
-
-| Settings |
-|---|
-| ![Settings](docs/images/settings-retrato.png) |
+| ![Home](docs/images/inicio-paisagem.png) | ![Dashboard](docs/images/painel-paisagem.png) |
+| **Apps** | **Bikes** |
+| ![Apps](docs/images/apps-paisagem.png) | ![Bikes](docs/images/bikes-paisagem.png) |
+| **Maintenance** | **Statistics** |
+| ![Maintenance](docs/images/manutencao-paisagem.png) | ![Statistics](docs/images/estatisticas-paisagem.png) |
+| **Settings** | **About** |
+| ![Settings](docs/images/configuracoes-paisagem.png) | ![About](docs/images/sobre-paisagem.png) |
 
 ## Dashboard Warnings
 
@@ -102,11 +90,12 @@ A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + 
 
 ```
 com.biketrackd.app
-├── data/           Room entities, DAOs, DB, GPX exporter, offline tile manager, GraphHopper client, preferences, backup
+├── data/           Room entities, DAOs, DB, GPX import/export, offline tile manager, GraphHopper client, preferences, backup
+├── headunit/       HeadunitManager (device owner, kiosk mode, home app)
 ├── location/       LocationService, LocationRepository (singleton state + trail), thermal manager
 ├── ui/
-│   ├── components/ Sidebar, StatusBar, MiniSpeedometer, charts, dialogs
-│   ├── screens/    Gps, Speedometer, Bikes, Maintenance, Stats, Settings, About
+│   ├── components/ Sidebar, StatusBar, MiniSpeedometer, charts, dialogs, dashboards
+│   ├── screens/    Home, Gps, Dashboard/Speedometer, Apps, Bikes, Maintenance, Statistics, Settings, About
 │   └── theme/      Color, Type, Theme (Material 3, green #4CAF50)
 └── weather/        Open-Meteo client, weather data
 ```
@@ -141,7 +130,9 @@ BikeTrackd can run as a dedicated dashboard (headunit) device:
   since `dpm remove-active-admin` only works for test-only apps.
 
 - **Auto-open** — the last selected bike is remembered and the app starts
-  directly on the dashboard (Panels) instead of the bike selection screen
+  directly on the dashboard instead of the bike selection screen
+- **Apps launcher** — the APPS screen opens other device apps, temporarily
+  leaving the lock task and re-entering kiosk when coming back
 
 ## Attribution
 
