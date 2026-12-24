@@ -1,2 +1,2 @@
-versionCode=60
-versionName=0.9.6
+versionCode=61
+versionName=1.0.0
