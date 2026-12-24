@@ -1,7 +1,6 @@
 package com.biketrackd.app.ui.screens
 
 import android.net.Uri
-import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -87,7 +86,6 @@ import java.util.Locale
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun StatsScreen(
-    onMenuClick: () -> Unit,
     externalGpxUri: Uri? = null,
     onExternalGpxHandled: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -375,7 +373,6 @@ fun StatsScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_stats),
-            onMenuClick = onMenuClick,
         )
     LazyColumn(
         modifier = Modifier

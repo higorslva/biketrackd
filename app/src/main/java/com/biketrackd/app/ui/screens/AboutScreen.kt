@@ -5,7 +5,6 @@ import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,7 +33,7 @@ import com.biketrackd.app.ui.components.OSM_COPYRIGHT_URL
 import com.biketrackd.app.ui.components.ScreenHeader
 
 @Composable
-fun AboutScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
+fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val versionName = remember {
         try {
@@ -45,7 +44,6 @@ fun AboutScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_about),
-            onMenuClick = onMenuClick,
         )
     Column(
         modifier = Modifier

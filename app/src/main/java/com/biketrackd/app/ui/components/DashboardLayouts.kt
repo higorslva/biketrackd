@@ -122,6 +122,9 @@ private fun GaugeCaption(text: String) {
         text = text,
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        softWrap = false,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
     )
 }
 
@@ -131,18 +134,19 @@ fun DashboardStandard(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val availableWidth = maxWidth
         if (maxHeight > maxWidth) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 56.dp, bottom = 8.dp),
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 WarningLightsRow(state)
 
-                SpeedGauge(state, 260.dp)
+                SpeedGauge(state, minOf(260.dp, availableWidth * 0.72f))
 
                 ClockChip()
 
@@ -305,18 +309,16 @@ fun DashboardCluster(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val availableWidth = maxWidth
         if (maxHeight > maxWidth) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 48.dp, bottom = 8.dp),
+                    .padding(horizontal = 8.dp)
+                    .padding(top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                StatusStrip(
-                    state = state,
-                    warningsStartPadding = 56.dp,
-                )
+                StatusStrip(state = state)
 
                 Column(
                     modifier = Modifier
@@ -325,10 +327,12 @@ fun DashboardCluster(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
+                val smallGauge = minOf(76.dp, availableWidth * 0.20f)
+                val speedGauge = minOf(210.dp, availableWidth * 0.54f)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(220.dp),
+                        .height(speedGauge),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -336,20 +340,20 @@ fun DashboardCluster(
                         BatteryGauge(
                             level = state.batteryLevel,
                             isCharging = state.isBatteryCharging,
-                            modifier = Modifier.size(80.dp),
+                            modifier = Modifier.size(smallGauge),
                             strokeWidth = 5.dp,
                             valueSize = 18,
                         )
                         GaugeCaption(stringResource(R.string.label_battery))
                     }
 
-                    SpeedGauge(state, 220.dp, strokeWidth = 11.dp)
+                    SpeedGauge(state, speedGauge, strokeWidth = 11.dp)
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         SlopeGauge(
                             slope = state.location.slope,
                             hasFix = state.location.hasFix,
-                            modifier = Modifier.size(80.dp),
+                            modifier = Modifier.size(smallGauge),
                             strokeWidth = 5.dp,
                             valueSize = 18,
                         )
@@ -403,10 +407,7 @@ fun DashboardCluster(
                     .fillMaxSize()
                     .padding(horizontal = 32.dp, vertical = 8.dp),
             ) {
-                StatusStrip(
-                    state = state,
-                    warningsStartPadding = 48.dp,
-                )
+                StatusStrip(state = state)
 
                 Row(
                     modifier = Modifier

@@ -3,11 +3,12 @@ package com.biketrackd.app.ui.components
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,13 +35,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.biketrackd.app.R
 import com.biketrackd.app.data.UnitFormatter
 import com.biketrackd.app.data.UnitPreferences
@@ -95,13 +94,18 @@ fun StatusBar(
     val currentIcon = if (batteryBlinking && !batteryVisible)
         R.drawable.ic_battery_outline else batteryIcon
 
-    Row(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .height(40.dp)
             .background(MaterialTheme.colorScheme.surface)
-            .padding(horizontal = 10.dp)
             .alpha(dimAlpha),
+    ) {
+    val compact = maxWidth < 400.dp
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = if (compact) 6.dp else 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -121,16 +125,18 @@ fun StatusBar(
         )
 
         if (!showMiniSpeedometer) {
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(if (compact) 4.dp else 14.dp))
 
-            Text(
-                text = stringResource(R.string.label_gps),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            if (!compact) {
+                Text(
+                    text = stringResource(R.string.label_gps),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
 
-            Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+            }
 
             val gpsBlinking = !locationState.hasFix
             var dotVisible by remember { mutableStateOf(true) }
@@ -158,14 +164,16 @@ fun StatusBar(
 
             Spacer(modifier = Modifier.width(6.dp))
 
-            Text(
-                text = if (locationState.hasFix) stringResource(R.string.label_gps_ok) else "--",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            if (!compact) {
+                Text(
+                    text = if (locationState.hasFix) stringResource(R.string.label_gps_ok) else "--",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
 
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(if (compact) 4.dp else 14.dp))
 
             Text(
                 text = if (locationState.hasFix)
@@ -175,28 +183,30 @@ fun StatusBar(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            Spacer(modifier = Modifier.width(14.dp))
+            if (!compact) {
+                Spacer(modifier = Modifier.width(14.dp))
 
-            Icon(
-                painter = weatherIconPainter(weather?.weatherCode ?: -1),
-                contentDescription = stringResource(R.string.desc_weather),
-                tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(16.dp),
-            )
+                Icon(
+                    painter = weatherIconPainter(weather?.weatherCode ?: -1),
+                    contentDescription = stringResource(R.string.desc_weather),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(16.dp),
+                )
 
-            Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(6.dp))
 
-            Text(
-                text = weather?.let {
-                    UnitFormatter.formatCelsius(Math.round(it.temperature), unitSystem)
-                } ?: "--",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+                Text(
+                    text = weather?.let {
+                        UnitFormatter.formatCelsius(Math.round(it.temperature), unitSystem)
+                    } ?: "--",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
         }
 
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(if (compact) 4.dp else 14.dp))
 
         Surface(
             onClick = {
@@ -255,14 +265,16 @@ fun StatusBar(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        Icon(
-            painter = painterResource(R.drawable.ic_clock),
-            contentDescription = stringResource(R.string.desc_clock),
-            tint = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.size(16.dp),
-        )
+        if (!compact) {
+            Icon(
+                painter = painterResource(R.drawable.ic_clock),
+                contentDescription = stringResource(R.string.desc_clock),
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(16.dp),
+            )
 
-        Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+        }
 
         Text(
             text = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
@@ -270,7 +282,10 @@ fun StatusBar(
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            softWrap = false,
         )
+    }
     }
 }
 

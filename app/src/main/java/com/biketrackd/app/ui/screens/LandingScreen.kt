@@ -3,7 +3,6 @@ package com.biketrackd.app.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +29,6 @@ import com.biketrackd.app.ui.components.ScreenHeader
 @Composable
 fun LandingScreen(
     bikes: List<Bike>,
-    onMenuClick: () -> Unit,
     onBikeSelected: (Bike) -> Unit,
     onAddBike: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -39,7 +37,6 @@ fun LandingScreen(
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_landing),
-            onMenuClick = onMenuClick,
         )
 
         Column(

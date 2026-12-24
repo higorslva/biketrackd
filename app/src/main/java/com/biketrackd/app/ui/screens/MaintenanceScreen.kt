@@ -60,7 +60,6 @@ import com.biketrackd.app.R
 import com.biketrackd.app.data.AppDatabase
 import com.biketrackd.app.data.MaintenancePart
 import com.biketrackd.app.data.UnitPreferences
-import com.biketrackd.app.data.UnitFormatter
 import com.biketrackd.app.ui.components.ScreenHeader
 import kotlinx.coroutines.launch
 
@@ -93,7 +92,7 @@ private fun wearColor(fraction: Float): Color = when {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MaintenanceScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
+fun MaintenanceScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val db = remember { AppDatabase.getInstance(context) }
     val partDao = remember { db.maintenancePartDao() }
@@ -273,7 +272,6 @@ fun MaintenanceScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
         topBar = {
             ScreenHeader(
                 title = stringResource(R.string.screen_maintenance),
-                onMenuClick = onMenuClick,
             )
         },
         floatingActionButton = {

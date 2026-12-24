@@ -16,29 +16,23 @@ import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,10 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.biketrackd.app.data.AppDatabase
@@ -183,9 +175,6 @@ class MainActivity : ComponentActivity() {
                 var selectedBikeId by androidx.compose.runtime.remember {
                     mutableStateOf<Long?>(lastBikeId)
                 }
-                var showSidebar by androidx.compose.runtime.remember {
-                    mutableStateOf(false)
-                }
                 var showMiniSpeedometer by androidx.compose.runtime.remember {
                     mutableStateOf(false)
                 }
@@ -208,7 +197,6 @@ class MainActivity : ComponentActivity() {
                         } else {
                             Screen.LANDING
                         }
-                        showSidebar = false
                     }
                 }
                 LaunchedEffect(bikesState, selectedBikeId) {
@@ -250,13 +238,50 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }) {
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        Row(modifier = Modifier.weight(1f)) {
-                            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        Sidebar(
+                            currentScreen = currentScreen,
+                            wornCount = wornCount,
+                            onScreenSelected = { screen ->
+                                val bikeRequired = screen in setOf(
+                                    Screen.GPS,
+                                    Screen.SPEEDOMETER,
+                                    Screen.MAINTENANCE,
+                                    Screen.STATISTICS,
+                                )
+                                when {
+                                    screen == Screen.LANDING && locationState.isSessionActive -> {
+                                        Toast.makeText(
+                                            this@MainActivity,
+                                            R.string.toast_end_session_before_switch,
+                                            Toast.LENGTH_SHORT,
+                                        ).show()
+                                    }
+                                    bikeRequired && selectedBikeId == null -> {
+                                        Toast.makeText(
+                                            this@MainActivity,
+                                            R.string.toast_select_bike_required,
+                                            Toast.LENGTH_SHORT,
+                                        ).show()
+                                    }
+                                    else -> {
+                                        currentScreen = screen
+                                    }
+                                }
+                            },
+                            burnInDimmed = burnInDimmed,
+                        )
+
+                        VerticalDivider(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.fillMaxHeight(),
+                        )
+
+                        Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                                 when (currentScreen) {
                                     Screen.LANDING -> LandingScreen(
                                         bikes = bikes,
-                                        onMenuClick = { showSidebar = true },
                                         onBikeSelected = { bike ->
                                             if (locationState.isSessionActive) {
                                                 Toast.makeText(
@@ -278,96 +303,40 @@ class MainActivity : ComponentActivity() {
                                         onOpenSettings = { currentScreen = Screen.SETTINGS },
                                     )
                                     Screen.GPS -> GpsScreen(
-                                        onMenuClick = { showSidebar = true },
                                         showMiniSpeedometer = showMiniSpeedometer,
                                         burnInDimmed = burnInDimmed,
                                         batteryLevel = batteryLevel,
                                         isBatteryCharging = isBatteryCharging,
                                     )
                                     Screen.SPEEDOMETER -> SpeedometerScreen(
-                                        onMenuClick = { showSidebar = true },
                                         batteryLevel = batteryLevel,
                                         isBatteryCharging = isBatteryCharging,
                                         wornCritical = wornCritical,
                                     )
-                                    Screen.BIKES -> BikesScreen(onMenuClick = { showSidebar = true })
-                                    Screen.MAINTENANCE -> MaintenanceScreen(onMenuClick = { showSidebar = true })
+                                    Screen.BIKES -> BikesScreen()
+                                    Screen.MAINTENANCE -> MaintenanceScreen()
                                     Screen.STATISTICS -> StatsScreen(
-                                        onMenuClick = { showSidebar = true },
                                         externalGpxUri = pendingGpxUri,
                                         onExternalGpxHandled = { pendingGpxUri = null },
                                     )
-                                    Screen.ABOUT -> AboutScreen(onMenuClick = { showSidebar = true })
-                                    Screen.SETTINGS -> SettingsScreen(onMenuClick = { showSidebar = true })
+                                    Screen.ABOUT -> AboutScreen()
+                                    Screen.SETTINGS -> SettingsScreen()
                                 }
+                            }
 
-            }
-        }
-
-                        if (currentScreen == Screen.GPS) {
-                            StatusBar(
-                                batteryLevel = batteryLevel,
-                                isBatteryCharging = isBatteryCharging,
-                                onStartSession = { if (selectedBikeId != null) LocationRepository.startSession() },
-                                onStopSession = {
-                                    pendingSession = LocationRepository.stopSession()
-                                },
-                                showMiniSpeedometer = showMiniSpeedometer,
-                                onToggleSplit = { showMiniSpeedometer = !showMiniSpeedometer },
-                                burnInDimmed = burnInDimmed,
-                            )
-                        }
-                    }
-
-                    if (showSidebar) {
-                        BackHandler { showSidebar = false }
-                    }
-                    AnimatedVisibility(
-                        visible = showSidebar,
-                        enter = slideInHorizontally { -it },
-                        exit = slideOutHorizontally { -it },
-                    ) {
-                        Row(modifier = Modifier.fillMaxSize()) {
-                            Sidebar(
-                                currentScreen = currentScreen,
-                                wornCount = wornCount,
-                                onScreenSelected = { screen ->
-                                    val bikeRequired = screen in setOf(
-                                        Screen.GPS,
-                                        Screen.SPEEDOMETER,
-                                        Screen.MAINTENANCE,
-                                        Screen.STATISTICS,
-                                    )
-                                    when {
-                                        screen == Screen.LANDING && locationState.isSessionActive -> {
-                                            Toast.makeText(
-                                                this@MainActivity,
-                                                R.string.toast_end_session_before_switch,
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
-                                        }
-                                        bikeRequired && selectedBikeId == null -> {
-                                            Toast.makeText(
-                                                this@MainActivity,
-                                                R.string.toast_select_bike_required,
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
-                                        }
-                                        else -> {
-                                            currentScreen = screen
-                                            showSidebar = false
-                                        }
-                                    }
-                                },
-                                burnInDimmed = burnInDimmed,
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .background(Color.Black.copy(alpha = 0.4f))
-                                    .clickable { showSidebar = false },
-                            )
+                            if (currentScreen == Screen.GPS) {
+                                StatusBar(
+                                    batteryLevel = batteryLevel,
+                                    isBatteryCharging = isBatteryCharging,
+                                    onStartSession = { if (selectedBikeId != null) LocationRepository.startSession() },
+                                    onStopSession = {
+                                        pendingSession = LocationRepository.stopSession()
+                                    },
+                                    showMiniSpeedometer = showMiniSpeedometer,
+                                    onToggleSplit = { showMiniSpeedometer = !showMiniSpeedometer },
+                                    burnInDimmed = burnInDimmed,
+                                )
+                            }
                         }
                     }
                 }

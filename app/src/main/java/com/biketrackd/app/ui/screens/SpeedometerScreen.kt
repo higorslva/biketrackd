@@ -2,27 +2,15 @@ package com.biketrackd.app.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.biketrackd.app.R
 import com.biketrackd.app.data.DashboardPreferences
 import com.biketrackd.app.data.SpeedLimitPreferences
@@ -37,13 +25,11 @@ import com.biketrackd.app.ui.theme.SpeedHigh
 import com.biketrackd.app.ui.theme.SpeedLow
 import com.biketrackd.app.ui.theme.SpeedMedium
 import com.biketrackd.app.ui.theme.TextSecondary
-import com.biketrackd.app.ui.theme.WarningAmber
 import com.biketrackd.app.ui.theme.WarningRed
 import com.biketrackd.app.weather.WeatherRepository
 
 @Composable
 fun SpeedometerScreen(
-    onMenuClick: () -> Unit,
     batteryLevel: Int = -1,
     isBatteryCharging: Boolean = false,
     wornCritical: Int = 0,
@@ -107,27 +93,8 @@ fun SpeedometerScreen(
         bikeLaneWarning = bikeLaneWarning,
     )
 
-    Box(modifier = modifier.fillMaxSize()) {
-        when (layout) {
-            DashboardPreferences.Layout.STANDARD -> DashboardStandard(dashboardState)
-            DashboardPreferences.Layout.CLUSTER -> DashboardCluster(dashboardState)
-        }
-
-        Button(
-            onClick = onMenuClick,
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f),
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(8.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Default.Menu,
-                contentDescription = stringResource(R.string.desc_open_sidebar),
-            )
-        }
+    when (layout) {
+        DashboardPreferences.Layout.STANDARD -> DashboardStandard(dashboardState, modifier)
+        DashboardPreferences.Layout.CLUSTER -> DashboardCluster(dashboardState, modifier)
     }
 }
