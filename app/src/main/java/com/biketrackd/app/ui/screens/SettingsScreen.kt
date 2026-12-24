@@ -54,13 +54,14 @@ import com.biketrackd.app.data.OfflineMapManager
 import com.biketrackd.app.data.OrientationPreferences
 import com.biketrackd.app.data.OrientationPreferences.Orientation
 import com.biketrackd.app.data.SpeedLimitPreferences
-import com.biketrackd.app.data.AppsGridPreferences
 import com.biketrackd.app.data.AppDatabase
+import com.biketrackd.app.data.AppsGridPreferences
 import com.biketrackd.app.data.BurnInPreferences
 import com.biketrackd.app.data.FontSizePreferences
 import com.biketrackd.app.data.DashboardPreferences
 import com.biketrackd.app.data.GraphHopperPreferences
 import com.biketrackd.app.data.HeadunitPreferences
+import com.biketrackd.app.data.SidebarPreferences
 import com.biketrackd.app.data.LanguagePreferences
 import com.biketrackd.app.headunit.HeadunitManager
 import com.biketrackd.app.data.MapOfflineManager
@@ -85,7 +86,11 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
+fun SettingsScreen(
+    onMenuClick: (() -> Unit)? = null,
+    onSidebarModeChanged: (Boolean) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val dao = remember { AppDatabase.getInstance(context).pedalSessionDao() }
@@ -109,6 +114,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_settings),
+            onMenuClick = onMenuClick,
         )
     LazyColumn(
         modifier = Modifier
@@ -682,6 +688,37 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
+                    val sidebarAlwaysVisible = remember { mutableStateOf(SidebarPreferences.isAlwaysVisible(context)) }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.label_sidebar_always_visible),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_sidebar_always_visible_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = sidebarAlwaysVisible.value,
+                            onCheckedChange = { checked ->
+                                sidebarAlwaysVisible.value = checked
+                                SidebarPreferences.setAlwaysVisible(context, checked)
+                                onSidebarModeChanged(checked)
+                            },
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,

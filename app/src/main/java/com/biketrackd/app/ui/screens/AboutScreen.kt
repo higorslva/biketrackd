@@ -33,7 +33,7 @@ import com.biketrackd.app.ui.components.OSM_COPYRIGHT_URL
 import com.biketrackd.app.ui.components.ScreenHeader
 
 @Composable
-fun AboutScreen(modifier: Modifier = Modifier) {
+fun AboutScreen(onMenuClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val versionName = remember {
         try {
@@ -44,6 +44,7 @@ fun AboutScreen(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_about),
+            onMenuClick = onMenuClick,
         )
     Column(
         modifier = Modifier

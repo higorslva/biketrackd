@@ -173,6 +173,8 @@
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
     <!-- Headunit -->
     <string name="section_headunit">Headunit</string>
+    <string name="label_sidebar_always_visible">Always show sidebar</string>
+    <string name="label_sidebar_always_visible_desc">Off: hidden, opened with the menu button.</string>
     <string name="label_headunit_kiosk">Kiosk mode</string>
     <string name="label_headunit_kiosk_desc">Lock the device to BikeTrackd when it starts.</string>
     <string name="label_headunit_not_owner">Full kiosk (no exit gesture) needs device owner. Screen pinning still works.</string>

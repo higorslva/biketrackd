@@ -1,5 +1,17 @@
 package com.biketrackd.app.ui.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
@@ -30,6 +42,7 @@ import com.biketrackd.app.weather.WeatherRepository
 
 @Composable
 fun SpeedometerScreen(
+    onMenuClick: (() -> Unit)? = null,
     batteryLevel: Int = -1,
     isBatteryCharging: Boolean = false,
     wornCritical: Int = 0,
@@ -93,8 +106,32 @@ fun SpeedometerScreen(
         bikeLaneWarning = bikeLaneWarning,
     )
 
-    when (layout) {
-        DashboardPreferences.Layout.STANDARD -> DashboardStandard(dashboardState, modifier)
-        DashboardPreferences.Layout.CLUSTER -> DashboardCluster(dashboardState, modifier)
+    Box(modifier = modifier.fillMaxSize()) {
+        val showMenuChip = onMenuClick != null
+        when (layout) {
+            DashboardPreferences.Layout.STANDARD ->
+                DashboardStandard(dashboardState, Modifier.fillMaxSize(), showMenuChip)
+            DashboardPreferences.Layout.CLUSTER ->
+                DashboardCluster(dashboardState, Modifier.fillMaxSize(), showMenuChip)
+        }
+
+        if (onMenuClick != null) {
+            Button(
+                onClick = onMenuClick,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.9f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Menu,
+                    contentDescription = stringResource(R.string.desc_open_sidebar),
+                )
+            }
+        }
     }
 }

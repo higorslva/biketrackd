@@ -171,6 +171,8 @@
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
     <!-- Headunit -->
     <string name="section_headunit">Headunit</string>
+    <string name="label_sidebar_always_visible">Barra lateral sempre visível</string>
+    <string name="label_sidebar_always_visible_desc">Desligado: oculta, aberta pelo botão de menu.</string>
     <string name="label_headunit_kiosk">Modo quiosque</string>
     <string name="label_headunit_kiosk_desc">Trava o aparelho no BikeTrackd ao iniciar.</string>
     <string name="label_headunit_not_owner">O quiosque total (sem gesto de sa\u00edda) exige device owner. O pin da tela ainda funciona.</string>

@@ -88,6 +88,7 @@ import java.util.Locale
 fun StatsScreen(
     externalGpxUri: Uri? = null,
     onExternalGpxHandled: () -> Unit = {},
+    onMenuClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -373,6 +374,7 @@ fun StatsScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_stats),
+            onMenuClick = onMenuClick,
         )
     LazyColumn(
         modifier = Modifier

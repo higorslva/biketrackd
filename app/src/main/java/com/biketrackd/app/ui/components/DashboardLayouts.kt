@@ -132,6 +132,7 @@ private fun GaugeCaption(text: String) {
 fun DashboardStandard(
     state: DashboardState,
     modifier: Modifier = Modifier,
+    showMenuChip: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val availableWidth = maxWidth
@@ -140,7 +141,7 @@ fun DashboardStandard(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 16.dp)
-                    .padding(top = 12.dp, bottom = 8.dp),
+                    .padding(top = if (showMenuChip) 56.dp else 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -307,6 +308,7 @@ fun DashboardStandard(
 fun DashboardCluster(
     state: DashboardState,
     modifier: Modifier = Modifier,
+    showMenuChip: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val availableWidth = maxWidth
@@ -318,7 +320,7 @@ fun DashboardCluster(
                     .padding(top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                StatusStrip(state = state)
+                StatusStrip(state = state, warningsStartPadding = if (showMenuChip) 72.dp else 0.dp)
 
                 Column(
                     modifier = Modifier
@@ -363,6 +365,7 @@ fun DashboardCluster(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
+                val valuesSize = if (availableWidth < 400.dp) 12 else 15
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -373,30 +376,30 @@ fun DashboardCluster(
                         label = stringResource(R.string.label_altitude),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatAltitude(state.location.altitude.toFloat(), state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_max),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatSpeed(state.location.maxSpeedKmh, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_distance),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatLongDistance(state.location.totalDistanceMeters, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_total),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatTotalDistance(state.location.totalOdometerMeters, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_time),
                         value = formatElapsed(state.location.elapsedSeconds),
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                 }
                 }
@@ -407,7 +410,7 @@ fun DashboardCluster(
                     .fillMaxSize()
                     .padding(horizontal = 32.dp, vertical = 8.dp),
             ) {
-                StatusStrip(state = state)
+                StatusStrip(state = state, warningsStartPadding = if (showMenuChip) 48.dp else 0.dp)
 
                 Row(
                     modifier = Modifier

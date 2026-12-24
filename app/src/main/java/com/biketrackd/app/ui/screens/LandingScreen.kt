@@ -32,11 +32,13 @@ fun LandingScreen(
     onBikeSelected: (Bike) -> Unit,
     onAddBike: () -> Unit,
     onOpenSettings: () -> Unit,
+    onMenuClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(
             title = stringResource(R.string.screen_landing),
+            onMenuClick = onMenuClick,
         )
 
         Column(

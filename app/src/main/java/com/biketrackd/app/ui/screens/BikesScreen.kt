@@ -85,7 +85,7 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun BikesScreen(modifier: Modifier = Modifier) {
+fun BikesScreen(onMenuClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val dao = remember { AppDatabase.getInstance(context).bikeDao() }
     val scope = rememberCoroutineScope()
@@ -341,6 +341,7 @@ fun BikesScreen(modifier: Modifier = Modifier) {
             if (detailBike == null) {
                 ScreenHeader(
                     title = stringResource(R.string.screen_bikes),
+                    onMenuClick = onMenuClick,
                 )
             } else {
                 Row(

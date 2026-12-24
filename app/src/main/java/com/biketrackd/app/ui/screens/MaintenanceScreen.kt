@@ -92,7 +92,7 @@ private fun wearColor(fraction: Float): Color = when {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MaintenanceScreen(modifier: Modifier = Modifier) {
+fun MaintenanceScreen(onMenuClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val db = remember { AppDatabase.getInstance(context) }
     val partDao = remember { db.maintenancePartDao() }
@@ -272,6 +272,7 @@ fun MaintenanceScreen(modifier: Modifier = Modifier) {
         topBar = {
             ScreenHeader(
                 title = stringResource(R.string.screen_maintenance),
+                onMenuClick = onMenuClick,
             )
         },
         floatingActionButton = {
