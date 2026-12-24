@@ -1,0 +1,8 @@
+- Lançador de apps com grade configurável
+- Importação de GPX com prévia e escolha de bike
+- Detalhe da sessão com mapa, estatísticas e exportação
+- Elevação e tempo em movimento nas sessões; estatísticas por bike
+- Dois layouts de painel (Padrão e Instrumentos)
+- Barra lateral fixa ou oculta; modo headunit/quiosque
+- Configurações organizadas por categorias
+- Correção do zoom ao ativar o painel dividido no GPS

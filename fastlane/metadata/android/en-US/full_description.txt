@@ -1,20 +1,28 @@
 BikeTrackd is a cycling speedometer and GPS tracker built for Android with Jetpack Compose and Material 3.
 
 Features:
-• Real-time speedometer with animated counter and color gradient (green → yellow → red)
-• GPS map with MapLibre GL, trail tracking, follow mode, and rotation
-• Session recording with distance, max/avg speed, and duration persisted via Room
-• GPX export for any recorded session
-• Current weather display via Open-Meteo API
-• Offline map tiles download (zoom 10–14, 40 km radius)
-• Battery level indicator
-• Metric/imperial unit toggle with live conversion
-• Landscape and portrait optimized layouts
+• Real-time speedometer with animated counter and color-coded indicator (green → orange → red)
+• Dashboard with two layouts (Standard and Instruments): speed, battery, slope, altitude, time, distance, and clock
+• GPS map with MapLibre GL, trail tracking, follow mode, rotation, and offline map download
+• A→B navigation with GraphHopper (long-press on the map), with auto-reroute while riding
+• Session recording with distance, max/avg speed, duration, elevation, and moving time
+• GPX import with preview and bike selection, plus GPX export for any recorded session
+• Fullscreen session detail with the track on the map and session stats
+• Statistics with history, records, monthly chart, and per-bike summary
+• Current weather via Open-Meteo API
+• Offline map tile download by city or around your position
 • Bike and parts management with wear tracking and maintenance alerts
-• Speed limit warning
+• Device app launcher with configurable icon grid
+• Battery level indicator
+• Metric or imperial units with live conversion
+• Landscape and portrait optimized layouts
+• Light, dark, or system theme (Material 3, green accent)
+• Sidebar always visible or hidden
 • Burn-in protection for OLED screens
 • Adjustable font size
 • Multiple languages (English, Portuguese)
+• Backup and restore of all data as JSON
+• Headunit mode: home app, kiosk mode, and auto-open on the dashboard
 
 Network services:
 • Open-Meteo for weather display

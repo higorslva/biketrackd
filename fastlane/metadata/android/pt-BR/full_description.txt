@@ -1,20 +1,28 @@
 BikeTrackd é um velocímetro e GPS tracker para ciclismo desenvolvido para Android com Jetpack Compose e Material 3.
 
 Funcionalidades:
-• Velocímetro em tempo real com contador animado e gradiente de cores (verde → amarelo → vermelho)
-• Mapa GPS com MapLibre GL, gravação de trilha, modo seguir e rotação
-• Gravação de sessões com distância, velocidade máx/média e duração persistidas via Room
-• Exportação GPX para qualquer sessão gravada
-• Exibição da temperatura atual via API Open-Meteo
-• Download de tiles de mapas offline (zoom 10–14, raio 40 km)
-• Indicador de nível da bateria
-• Alternância entre unidades métricas e imperiais com conversão em tempo real
-• Layouts otimizados para retrato e paisagem
+• Velocímetro em tempo real com contador animado e indicador colorido (verde → laranja → vermelho)
+• Painel com dois layouts (Padrão e Instrumentos): velocidade, bateria, inclinação, altitude, tempo, distância e relógio
+• Mapa GPS com MapLibre GL, gravação de trilha, modo seguir, rotação e download de mapas offline
+• Navegação A→B com GraphHopper (toque longo no mapa), com recálculo automático durante a pedalada
+• Gravação de sessões com distância, velocidade máx/média, duração, elevação e tempo em movimento
+• Importação de GPX com prévia, escolha de bike e exportação GPX de qualquer sessão
+• Detalhe da sessão em tela cheia com o trajeto no mapa e estatísticas
+• Estatísticas com histórico, recordes, gráfico mensal e resumo por bike
+• Clima atual via API Open-Meteo
+• Download de tiles de mapas offline por cidade ou ao redor da posição
 • Gerenciamento de bikes e peças com controle de desgaste e alertas de manutenção
-• Alerta de limite de velocidade
+• Lançador de apps do aparelho com grade de ícones configurável
+• Indicador de nível da bateria
+• Unidades métricas ou imperiais com conversão em tempo real
+• Layouts otimizados para retrato e paisagem
+• Tema claro, escuro ou do sistema (Material 3, acento verde)
+• Barra lateral sempre visível ou oculta
 • Proteção contra burn-in para telas OLED
 • Ajuste de tamanho da fonte
-• Múltiplos idiomas (inglês, português)
+• Múltiplos idiomas (português, inglês)
+• Backup e restauração dos dados em JSON
+• Modo headunit: app de início, modo quiosque e abertura direta no painel
 
 Serviços de rede:
 • Open-Meteo para exibição do clima
