@@ -7,7 +7,7 @@
     <string name="desc_sidebar_apps">APPS</string>
     <string name="screen_apps">Apps</string>
     <string name="label_no_apps">No apps found</string>
-    <string name="section_apps">Apps</string>
+    <string name="section_apps">Apps launcher</string>
     <string name="label_grid_size_desc">Icon grid size in the apps launcher.</string>
     <string name="label_grid_small">Small</string>
     <string name="label_grid_medium">Medium</string>
@@ -127,7 +127,7 @@
     <string name="label_streak_day">day</string>
     <string name="label_streak_days">days</string>
     <string name="label_last_date">Last: %s</string>
-    <string name="section_config">Settings</string>
+    <string name="section_config">Speed</string>
     <string name="label_max_speed">Max Speed</string>
     <string name="section_speed_limit">\ud83d\udeb2 Bike Lane Limit</string>
     <string name="label_enable_warning">Enable warning</string>
@@ -141,6 +141,12 @@
     <string name="label_portrait">Portrait</string>
     <string name="section_language">Language</string>
     <string name="section_appearance">Appearance</string>
+    <string name="category_ride">Ride</string>
+    <string name="category_appearance">Appearance</string>
+    <string name="category_device">Device</string>
+    <string name="category_maps_data">Maps &amp; data</string>
+    <string name="section_theme">Theme</string>
+    <string name="section_sidebar">Sidebar</string>
     <string name="section_dashboard">Dashboard</string>
     <string name="dashboard_layout_desc">Choose the layout of the dashboard screen.</string>
     <string name="dashboard_layout_standard">Standard</string>

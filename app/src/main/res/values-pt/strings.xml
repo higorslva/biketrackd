@@ -7,7 +7,7 @@
     <string name="desc_sidebar_apps">APPS</string>
     <string name="screen_apps">Apps</string>
     <string name="label_no_apps">Nenhum app encontrado</string>
-    <string name="section_apps">Apps</string>
+    <string name="section_apps">Lan\u00e7ador de apps</string>
     <string name="label_grid_size_desc">Tamanho da grade de ícones do lançador de apps.</string>
     <string name="label_grid_small">Pequena</string>
     <string name="label_grid_medium">Média</string>
@@ -127,7 +127,7 @@
     <string name="label_streak_day">dia</string>
     <string name="label_streak_days">dias</string>
     <string name="label_last_date">\u00daltima: %s</string>
-    <string name="section_config">Configura\u00e7\u00f5es</string>
+    <string name="section_config">Velocidade</string>
     <string name="label_max_speed">Velocidade M\u00e1xima</string>
     <string name="section_speed_limit">\ud83d\udeb2 Limite de Ciclovia</string>
     <string name="label_enable_warning">Ativar aviso</string>
@@ -141,6 +141,12 @@
     <string name="label_portrait">Retrato</string>
     <string name="section_language">Idioma</string>
     <string name="section_appearance">Apar\u00eancia</string>
+    <string name="category_ride">Pedalada</string>
+    <string name="category_appearance">Apar\u00eancia</string>
+    <string name="category_device">Aparelho</string>
+    <string name="category_maps_data">Mapas e dados</string>
+    <string name="section_theme">Tema</string>
+    <string name="section_sidebar">Barra lateral</string>
     <string name="section_dashboard">Painel</string>
     <string name="dashboard_layout_desc">Escolha o layout da tela de painel.</string>
     <string name="dashboard_layout_standard">Padrão</string>

@@ -121,6 +121,17 @@ fun SettingsScreen(
             .fillMaxSize()
             .padding(horizontal = 16.dp),
     ) {
+        item { Spacer(modifier = Modifier.height(8.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.category_ride),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+
         // === Session controls ===
         item {
             Button(
@@ -182,6 +193,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_config),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -320,6 +332,123 @@ fun SettingsScreen(
             }
         }
 
+        item { Spacer(modifier = Modifier.height(28.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.category_appearance),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+
+        // === Appearance section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_theme),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            var themeMode by remember { mutableStateOf(ThemePreferences.get(context)) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.SYSTEM)
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = themeMode == ThemePreferences.ThemeMode.SYSTEM,
+                            onClick = {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.SYSTEM)
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.theme_system),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.LIGHT)
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = themeMode == ThemePreferences.ThemeMode.LIGHT,
+                            onClick = {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.LIGHT)
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.theme_light),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.DARK)
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = themeMode == ThemePreferences.ThemeMode.DARK,
+                            onClick = {
+                                ThemePreferences.set(context, ThemePreferences.ThemeMode.DARK)
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.theme_dark),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+
         // === Unit system section ===
         item { Spacer(modifier = Modifier.height(24.dp)) }
 
@@ -328,6 +457,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_unit_system),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -406,6 +536,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_orientation),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -521,6 +652,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_dashboard),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -597,6 +729,315 @@ fun SettingsScreen(
             }
         }
 
+        // === Font Size section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_font_size),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            var fontScale by remember { mutableStateOf(FontSizePreferences.getFontScale(context)) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.label_font_size),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "${String.format("%.1f", fontScale)}x",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Slider(
+                        value = fontScale,
+                        onValueChange = { newScale ->
+                            fontScale = newScale
+                            FontSizePreferences.setFontScale(context, newScale)
+                        },
+                        valueRange = 0.7f..1.5f,
+                        steps = 15,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text("0.7x", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("1.5x", style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Button(
+                        onClick = { (context as? Activity)?.recreate() },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                    ) {
+                        Text(stringResource(R.string.btn_apply))
+                    }
+                }
+            }
+        }
+
+        // === Burn-in Protection section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_burnin),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            val burnInEnabled = remember { mutableStateOf(BurnInPreferences.isEnabled(context)) }
+            val dimmingEnabled = remember { mutableStateOf(BurnInPreferences.isDimmingEnabled(context)) }
+            val dimTextEnabled = remember { mutableStateOf(BurnInPreferences.isDimTextEnabled(context)) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.label_burnin_enable),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_burnin_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = burnInEnabled.value,
+                            onCheckedChange = { checked ->
+                                burnInEnabled.value = checked
+                                BurnInPreferences.setEnabled(context, checked)
+                                (context as? Activity)?.recreate()
+                            },
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.label_burnin_dim),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_burnin_dim_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = dimmingEnabled.value,
+                            onCheckedChange = { checked ->
+                                dimmingEnabled.value = checked
+                                BurnInPreferences.setDimmingEnabled(context, checked)
+                            },
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.label_burnin_dim_text),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = stringResource(R.string.label_burnin_dim_text_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = dimTextEnabled.value,
+                            onCheckedChange = { checked ->
+                                dimTextEnabled.value = checked
+                                BurnInPreferences.setDimTextEnabled(context, checked)
+                                (context as? Activity)?.recreate()
+                            },
+                        )
+                    }
+                }
+            }
+        }
+
+        item { Spacer(modifier = Modifier.height(28.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.category_device),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+
+        // === Language section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_language),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            var lang by remember { mutableStateOf(LanguagePreferences.get(context)) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                LanguagePreferences.set(context, "")
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = lang == "",
+                            onClick = {
+                                LanguagePreferences.set(context, "")
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.label_language_system),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                LanguagePreferences.set(context, "pt")
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = lang == "pt",
+                            onClick = {
+                                LanguagePreferences.set(context, "pt")
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.label_language_pt),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                LanguagePreferences.set(context, "en")
+                                (context as? Activity)?.recreate()
+                            },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = lang == "en",
+                            onClick = {
+                                LanguagePreferences.set(context, "en")
+                                (context as? Activity)?.recreate()
+                            },
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                        Text(
+                            text = stringResource(R.string.label_language_en),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+
         // === Apps section ===
         item { Spacer(modifier = Modifier.height(24.dp)) }
 
@@ -605,6 +1046,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_apps),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -660,14 +1102,15 @@ fun SettingsScreen(
             }
         }
 
-        // === Headunit section ===
+        // === Sidebar section ===
         item { Spacer(modifier = Modifier.height(24.dp)) }
 
         item {
             Text(
-                text = stringResource(R.string.section_headunit),
+                text = stringResource(R.string.section_sidebar),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -676,10 +1119,7 @@ fun SettingsScreen(
         }
 
         item {
-            val kioskEnabled = remember { mutableStateOf(HeadunitPreferences.isKioskEnabled(context)) }
-            val deviceOwner = remember { HeadunitManager.isDeviceOwner(context) }
-            var showKioskHelp by remember { mutableStateOf(false) }
-
+            val sidebarAlwaysVisible = remember { mutableStateOf(SidebarPreferences.isAlwaysVisible(context)) }
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
@@ -688,7 +1128,6 @@ fun SettingsScreen(
                 ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    val sidebarAlwaysVisible = remember { mutableStateOf(SidebarPreferences.isAlwaysVisible(context)) }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -716,9 +1155,39 @@ fun SettingsScreen(
                             },
                         )
                     }
+                }
+            }
+        }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+        // === Headunit section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
 
+        item {
+            Text(
+                text = stringResource(R.string.section_headunit),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            val kioskEnabled = remember { mutableStateOf(HeadunitPreferences.isKioskEnabled(context)) }
+            val deviceOwner = remember { HeadunitManager.isDeviceOwner(context) }
+            var showKioskHelp by remember { mutableStateOf(false) }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -829,404 +1298,15 @@ fun SettingsScreen(
             }
         }
 
-        // === Appearance section ===
-        item { Spacer(modifier = Modifier.height(24.dp)) }
+        item { Spacer(modifier = Modifier.height(28.dp)) }
 
         item {
             Text(
-                text = stringResource(R.string.section_appearance),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                text = stringResource(R.string.category_maps_data),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
             )
-        }
-
-        item {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-        }
-
-        item {
-            var themeMode by remember { mutableStateOf(ThemePreferences.get(context)) }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.SYSTEM)
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = themeMode == ThemePreferences.ThemeMode.SYSTEM,
-                            onClick = {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.SYSTEM)
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.theme_system),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.LIGHT)
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = themeMode == ThemePreferences.ThemeMode.LIGHT,
-                            onClick = {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.LIGHT)
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.theme_light),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.DARK)
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = themeMode == ThemePreferences.ThemeMode.DARK,
-                            onClick = {
-                                ThemePreferences.set(context, ThemePreferences.ThemeMode.DARK)
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.theme_dark),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            }
-        }
-
-        // === Burn-in Protection section ===
-        item { Spacer(modifier = Modifier.height(24.dp)) }
-
-        item {
-            Text(
-                text = stringResource(R.string.section_burnin),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
-
-        item {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-        }
-
-        item {
-            val burnInEnabled = remember { mutableStateOf(BurnInPreferences.isEnabled(context)) }
-            val dimmingEnabled = remember { mutableStateOf(BurnInPreferences.isDimmingEnabled(context)) }
-            val dimTextEnabled = remember { mutableStateOf(BurnInPreferences.isDimTextEnabled(context)) }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.label_burnin_enable),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Text(
-                                text = stringResource(R.string.label_burnin_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = burnInEnabled.value,
-                            onCheckedChange = { checked ->
-                                burnInEnabled.value = checked
-                                BurnInPreferences.setEnabled(context, checked)
-                                (context as? Activity)?.recreate()
-                            },
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.label_burnin_dim),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Text(
-                                text = stringResource(R.string.label_burnin_dim_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = dimmingEnabled.value,
-                            onCheckedChange = { checked ->
-                                dimmingEnabled.value = checked
-                                BurnInPreferences.setDimmingEnabled(context, checked)
-                            },
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.label_burnin_dim_text),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Text(
-                                text = stringResource(R.string.label_burnin_dim_text_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = dimTextEnabled.value,
-                            onCheckedChange = { checked ->
-                                dimTextEnabled.value = checked
-                                BurnInPreferences.setDimTextEnabled(context, checked)
-                                (context as? Activity)?.recreate()
-                            },
-                        )
-                    }
-                }
-            }
-        }
-
-        // === Font Size section ===
-        item { Spacer(modifier = Modifier.height(24.dp)) }
-
-        item {
-            Text(
-                text = stringResource(R.string.section_font_size),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
-
-        item {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-        }
-
-        item {
-            var fontScale by remember { mutableStateOf(FontSizePreferences.getFontScale(context)) }
-
-            Card(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.label_font_size),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = "${String.format("%.1f", fontScale)}x",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Slider(
-                        value = fontScale,
-                        onValueChange = { newScale ->
-                            fontScale = newScale
-                            FontSizePreferences.setFontScale(context, newScale)
-                        },
-                        valueRange = 0.7f..1.5f,
-                        steps = 15,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text("0.7x", style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("1.5x", style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Button(
-                        onClick = { (context as? Activity)?.recreate() },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Text(stringResource(R.string.btn_apply))
-                    }
-                }
-            }
-        }
-
-        // === Language section ===
-        item { Spacer(modifier = Modifier.height(24.dp)) }
-
-        item {
-            Text(
-                text = stringResource(R.string.section_language),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
-
-        item {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-        }
-
-        item {
-            var lang by remember { mutableStateOf(LanguagePreferences.get(context)) }
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                ),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                LanguagePreferences.set(context, "")
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = lang == "",
-                            onClick = {
-                                LanguagePreferences.set(context, "")
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.label_language_system),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                LanguagePreferences.set(context, "pt")
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = lang == "pt",
-                            onClick = {
-                                LanguagePreferences.set(context, "pt")
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.label_language_pt),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                LanguagePreferences.set(context, "en")
-                                (context as? Activity)?.recreate()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = lang == "en",
-                            onClick = {
-                                LanguagePreferences.set(context, "en")
-                                (context as? Activity)?.recreate()
-                            },
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.label_language_en),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            }
         }
 
         // === GraphHopper section ===
@@ -1237,6 +1317,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_gh),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -1301,6 +1382,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_offline_maps),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -1356,6 +1438,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.section_backup_restore),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
