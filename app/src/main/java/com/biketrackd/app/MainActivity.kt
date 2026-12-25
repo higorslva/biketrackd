@@ -338,7 +338,7 @@ class MainActivity : ComponentActivity() {
                                     isBatteryCharging = isBatteryCharging,
                                     wornCritical = wornCritical,
                                 )
-                                Screen.APPS -> AppsScreen()
+                                Screen.APPS -> AppsScreen(onMenuClick = menuClick)
                                 Screen.BIKES -> BikesScreen(onMenuClick = menuClick)
                                 Screen.MAINTENANCE -> MaintenanceScreen(onMenuClick = menuClick)
                                 Screen.STATISTICS -> StatsScreen(

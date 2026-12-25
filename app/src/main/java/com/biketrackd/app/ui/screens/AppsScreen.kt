@@ -48,13 +48,19 @@ private data class AppEntry(
 )
 
 @Composable
-fun AppsScreen(modifier: Modifier = Modifier) {
+fun AppsScreen(
+    onMenuClick: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val apps = remember { loadLaunchableApps(context) }
     val gridSize = remember { AppsGridPreferences.get(context) }
 
     Column(modifier = modifier.fillMaxSize()) {
-        ScreenHeader(title = stringResource(R.string.screen_apps))
+        ScreenHeader(
+            title = stringResource(R.string.screen_apps),
+            onMenuClick = onMenuClick,
+        )
 
         if (apps.isEmpty()) {
             Box(
