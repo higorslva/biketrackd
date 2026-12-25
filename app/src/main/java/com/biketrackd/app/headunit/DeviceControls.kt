@@ -4,14 +4,11 @@ import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
 import android.app.admin.DevicePolicyManager
-import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.media.AudioManager
 import android.net.Uri
-import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.PowerManager
 import android.os.UserManager
@@ -35,10 +32,6 @@ object DeviceControls {
         HeadunitManager.isDeviceOwner(context)
 
     fun isDeviceOwner(context: Context): Boolean = isOwner(context)
-
-    fun hasWriteSecureSettings(context: Context): Boolean =
-        context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) ==
-            PackageManager.PERMISSION_GRANTED
 
     /**
      * Starts an external activity. In kiosk mode the lock task is paused first so
@@ -201,25 +194,6 @@ object DeviceControls {
 
     // ---------- Wi-Fi / mobile data / airplane ----------
 
-    private fun wifiManager(context: Context): WifiManager? =
-        context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-
-    fun isWifiEnabled(context: Context): Boolean = try {
-        wifiManager(context)?.isWifiEnabled ?: false
-    } catch (_: Exception) {
-        false
-    }
-
-    @Suppress("DEPRECATION")
-    fun trySetWifiEnabled(context: Context, enabled: Boolean): Boolean {
-        return try {
-            val wm = wifiManager(context) ?: return false
-            wm.setWifiEnabled(enabled)
-        } catch (_: Exception) {
-            false
-        }
-    }
-
     fun openWifiPanel(context: Context) {
         val started = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
@@ -250,74 +224,11 @@ object DeviceControls {
         }
     }
 
-    fun isAirplaneMode(context: Context): Boolean = try {
-        Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) != 0
-    } catch (_: Exception) {
-        false
-    }
-
-    fun trySetAirplaneMode(context: Context, enabled: Boolean): Boolean {
-        val value = if (enabled) 1 else 0
-        val ok = try {
-            if (isOwner(context)) {
-                devicePolicy(context)?.setGlobalSetting(
-                    HeadunitManager.adminComponent(context),
-                    Settings.Global.AIRPLANE_MODE_ON,
-                    value.toString(),
-                )
-                true
-            } else if (hasWriteSecureSettings(context)) {
-                Settings.Global.putInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, value)
-                true
-            } else {
-                false
-            }
-        } catch (_: Exception) {
-            false
-        }
-        if (!ok) return false
-        try {
-            context.sendBroadcast(
-                Intent(Intent.ACTION_AIRPLANE_MODE_CHANGED).putExtra("state", enabled),
-            )
-        } catch (_: Exception) {
-        }
-        return true
-    }
-
     fun openAirplaneSettings(context: Context) {
         launchExternal(context, Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS))
     }
 
     // ---------- Bluetooth ----------
-
-    fun hasBluetoothPermission(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
-            context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) ==
-            PackageManager.PERMISSION_GRANTED
-
-    private fun bluetoothAdapter(context: Context) =
-        (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
-
-    fun isBluetoothEnabled(context: Context): Boolean {
-        if (!hasBluetoothPermission(context)) return false
-        return try {
-            bluetoothAdapter(context)?.isEnabled ?: false
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    @Suppress("DEPRECATION")
-    fun trySetBluetoothEnabled(context: Context, enabled: Boolean): Boolean {
-        if (!hasBluetoothPermission(context)) return false
-        return try {
-            val adapter = bluetoothAdapter(context) ?: return false
-            if (enabled) adapter.enable() else adapter.disable()
-        } catch (_: Exception) {
-            false
-        }
-    }
 
     fun openBluetoothSettings(context: Context) {
         launchExternal(context, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
@@ -456,9 +367,6 @@ object DeviceControls {
             Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.POST_NOTIFICATIONS,
         )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            permissions.add(Manifest.permission.BLUETOOTH_CONNECT)
-        }
         for (permission in permissions) {
             try {
                 dpm.setPermissionGrantState(
