@@ -45,11 +45,17 @@ object HeadunitManager {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 dpm.setLockTaskFeatures(admin, DevicePolicyManager.LOCK_TASK_FEATURE_NONE)
             }
+            if (com.biketrackd.app.data.DeviceControlsPreferences.isKioskHardeningEnabled(activity)) {
+                DeviceControls.applyHardening(activity)
+            }
         }
         activity.startLockTask()
     }
 
     fun exitKiosk(activity: Activity) {
+        if (isDeviceOwner(activity)) {
+            DeviceControls.clearHardening(activity)
+        }
         try {
             activity.stopLockTask()
         } catch (_: Exception) {
@@ -107,20 +113,10 @@ object HeadunitManager {
     }
 
     fun openHomeSettings(context: Context) {
-        try {
-            val intent = Intent(Settings.ACTION_HOME_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
-        } catch (_: Exception) {
-        }
+        DeviceControls.launchExternal(context, Intent(Settings.ACTION_HOME_SETTINGS))
     }
 
     fun openSystemSettings(context: Context) {
-        try {
-            val intent = Intent(Settings.ACTION_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
-        } catch (_: Exception) {
-        }
+        DeviceControls.launchExternal(context, Intent(Settings.ACTION_SETTINGS))
     }
 }

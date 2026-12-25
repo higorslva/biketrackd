@@ -73,6 +73,7 @@ import com.biketrackd.app.data.UnitPreferences.UnitSystem
 import com.biketrackd.app.location.LocationRepository
 import com.biketrackd.app.ui.components.CityResult
 import com.biketrackd.app.ui.components.CitySearchDialog
+import com.biketrackd.app.ui.components.DeviceControlsSection
 import com.biketrackd.app.ui.components.DownloadDialog
 import com.biketrackd.app.ui.components.ScreenHeader
 import kotlinx.coroutines.Dispatchers
@@ -1296,6 +1297,26 @@ fun SettingsScreen(
                     },
                 )
             }
+        }
+
+        // === Device controls section ===
+        item { Spacer(modifier = Modifier.height(24.dp)) }
+
+        item {
+            Text(
+                text = stringResource(R.string.section_device_controls),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        item {
+            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+        }
+
+        item {
+            DeviceControlsSection()
         }
 
         item { Spacer(modifier = Modifier.height(28.dp)) }

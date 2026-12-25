@@ -75,6 +75,10 @@ object BackupManager {
         prefs.put("unit_system", UnitPreferences.get(context).ordinal)
         prefs.put("orientation", OrientationPreferences.get(context).ordinal)
         prefs.put("dashboard_layout", DashboardPreferences.get(context).ordinal)
+        prefs.put("device_keep_screen_on", DeviceControlsPreferences.isKeepScreenOn(context))
+        prefs.put("device_brightness", DeviceControlsPreferences.getBrightness(context))
+        prefs.put("device_auto_dnd_session", DeviceControlsPreferences.isAutoDndOnSession(context))
+        prefs.put("device_kiosk_hardening", DeviceControlsPreferences.isKioskHardeningEnabled(context))
         json.put("preferences", prefs)
 
         return json.toString(2)
@@ -118,6 +122,14 @@ object BackupManager {
                 val orient = OrientationPreferences.Orientation.entries.getOrElse(prefs.optInt("orientation", 2)) { OrientationPreferences.Orientation.AUTOMATIC }
                 OrientationPreferences.set(context, orient)
             }
+            if (prefs.has("device_keep_screen_on"))
+                DeviceControlsPreferences.setKeepScreenOn(context, prefs.optBoolean("device_keep_screen_on", true))
+            if (prefs.has("device_brightness"))
+                DeviceControlsPreferences.setBrightness(context, prefs.optInt("device_brightness", -1))
+            if (prefs.has("device_auto_dnd_session"))
+                DeviceControlsPreferences.setAutoDndOnSession(context, prefs.optBoolean("device_auto_dnd_session", false))
+            if (prefs.has("device_kiosk_hardening"))
+                DeviceControlsPreferences.setKioskHardeningEnabled(context, prefs.optBoolean("device_kiosk_hardening", false))
         }
 
         // Restore database

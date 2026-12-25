@@ -13,7 +13,6 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
-import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -61,6 +60,8 @@ import com.biketrackd.app.data.OrientationPreferences
 import com.biketrackd.app.data.PedalSession
 import com.biketrackd.app.data.SidebarPreferences
 import com.biketrackd.app.data.ThemePreferences
+import com.biketrackd.app.data.DeviceControlsPreferences
+import com.biketrackd.app.headunit.DeviceControls
 import com.biketrackd.app.headunit.HeadunitManager
 import com.biketrackd.app.location.DeviceThermalManager
 import com.biketrackd.app.location.LocationRepository
@@ -138,7 +139,8 @@ class MainActivity : ComponentActivity() {
         LocationRepository.init(this)
         DeviceThermalManager.init(this)
 
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        DeviceControls.applyKeepScreenOn(this, DeviceControlsPreferences.isKeepScreenOn(this))
+        DeviceControls.applyWindowBrightness(this, DeviceControlsPreferences.getBrightness(this))
 
         if (HeadunitPreferences.isKioskEnabled(this)) {
             HeadunitManager.enterKiosk(this)
@@ -211,6 +213,17 @@ class MainActivity : ComponentActivity() {
                             Screen.STATISTICS
                         } else {
                             Screen.LANDING
+                        }
+                    }
+                }
+                var lastSessionActive by remember { mutableStateOf(locationState.isSessionActive) }
+                LaunchedEffect(locationState.isSessionActive) {
+                    if (locationState.isSessionActive != lastSessionActive) {
+                        lastSessionActive = locationState.isSessionActive
+                        if (DeviceControlsPreferences.isAutoDndOnSession(this@MainActivity) &&
+                            DeviceControls.hasDndAccess(this@MainActivity)
+                        ) {
+                            DeviceControls.setDnd(this@MainActivity, locationState.isSessionActive)
                         }
                     }
                 }
