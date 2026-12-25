@@ -26,6 +26,19 @@
     <string name="screen_bikes">Bikes</string>
     <string name="screen_maintenance">Manuten\u00e7\u00e3o</string>
     <string name="screen_settings">Configura\u00e7\u00f5es</string>
+    <!-- Settings menu -->
+    <string name="settings_menu_ride">Pedalada</string>
+    <string name="settings_menu_ride_desc">Sess\u00e3o, velocidade m\u00e1xima, limite de ciclovia</string>
+    <string name="settings_menu_appearance">Apar\u00eancia</string>
+    <string name="settings_menu_appearance_desc">Tema, unidades, orienta\u00e7\u00e3o, painel, fonte</string>
+    <string name="settings_menu_device">Aparelho</string>
+    <string name="settings_menu_device_desc">Idioma, apps, barra lateral, headunit</string>
+    <string name="settings_menu_controls">Controles do aparelho</string>
+    <string name="settings_menu_controls_desc">Brilho, som, localiza\u00e7\u00e3o, conectividade, N\u00e3o perturbe</string>
+    <string name="settings_menu_maps">Mapas e dados</string>
+    <string name="settings_menu_maps_desc">GraphHopper, mapas offline, backup</string>
+    <string name="desc_decrease">Diminuir</string>
+    <string name="desc_increase">Aumentar</string>
     <string name="screen_about">Sobre</string>
     <string name="landing_subtitle">Escolha a bicicleta desta pedalada.</string>
     <string name="landing_no_bikes">Adicione uma bicicleta para usar o GPS, o mapa e registrar pedaladas.</string>
@@ -141,10 +154,6 @@
     <string name="label_portrait">Retrato</string>
     <string name="section_language">Idioma</string>
     <string name="section_appearance">Apar\u00eancia</string>
-    <string name="category_ride">Pedalada</string>
-    <string name="category_appearance">Apar\u00eancia</string>
-    <string name="category_device">Aparelho</string>
-    <string name="category_maps_data">Mapas e dados</string>
     <string name="section_theme">Tema</string>
     <string name="section_sidebar">Barra lateral</string>
     <string name="section_dashboard">Painel</string>
@@ -188,7 +197,6 @@
     <string name="btn_headunit_restore_home">Restaurar o launcher do sistema</string>
     <string name="btn_headunit_open_settings">Abrir configura\u00e7\u00f5es do Android</string>
     <!-- Device controls -->
-    <string name="section_device_controls">Controles do aparelho</string>
     <string name="label_brightness">Brilho</string>
     <string name="label_brightness_auto">Brilho autom\u00e1tico</string>
     <string name="label_brightness_auto_desc">Deixa o aparelho ajustar o brilho automaticamente (device owner).</string>
@@ -201,13 +209,13 @@
     <string name="label_location_toggle">Localiza\u00e7\u00e3o</string>
     <string name="label_location_toggle_desc">Liga ou desliga o GPS do aparelho.</string>
     <string name="label_wifi">Wi-Fi</string>
-    <string name="label_wifi_desc">Alterna direto quando permitido; sen\u00e3o abre o painel do sistema.</string>
+    <string name="label_wifi_desc">Abre o painel de Wi-Fi do sistema.</string>
     <string name="label_mobile_data">Dados m\u00f3veis e internet</string>
     <string name="label_mobile_data_desc">Abre o painel de internet do sistema.</string>
     <string name="label_bluetooth">Bluetooth</string>
-    <string name="label_bluetooth_desc">Alterna direto quando permitido; sen\u00e3o abre a tela do sistema.</string>
+    <string name="label_bluetooth_desc">Abre as configura\u00e7\u00f5es de Bluetooth.</string>
     <string name="label_airplane">Modo avi\u00e3o</string>
-    <string name="label_airplane_desc">Alterna direto quando permitido; sen\u00e3o abre a tela do sistema.</string>
+    <string name="label_airplane_desc">Abre as configura\u00e7\u00f5es de modo avi\u00e3o.</string>
     <string name="btn_open">Abrir</string>
     <string name="label_dnd">N\u00e3o perturbe</string>
     <string name="label_dnd_desc">Silencia notifica\u00e7\u00f5es durante a pedalada.</string>
@@ -265,7 +273,6 @@
 
     <!-- Shared buttons -->
     <string name="btn_save">Salvar</string>
-    <string name="btn_apply">Aplicar</string>
     <string name="btn_cancel">Cancelar</string>
     <string name="btn_ok">OK</string>
     <string name="btn_download">Baixar</string>

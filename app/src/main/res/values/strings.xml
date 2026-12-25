@@ -26,6 +26,19 @@
     <string name="screen_bikes">Bikes</string>
     <string name="screen_maintenance">Maintenance</string>
     <string name="screen_settings">Settings</string>
+    <!-- Settings menu -->
+    <string name="settings_menu_ride">Ride</string>
+    <string name="settings_menu_ride_desc">Session, max speed, bike lane limit</string>
+    <string name="settings_menu_appearance">Appearance</string>
+    <string name="settings_menu_appearance_desc">Theme, units, orientation, dashboard, font</string>
+    <string name="settings_menu_device">Device</string>
+    <string name="settings_menu_device_desc">Language, apps, sidebar, headunit</string>
+    <string name="settings_menu_controls">Device controls</string>
+    <string name="settings_menu_controls_desc">Brightness, sound, location, connectivity, DND</string>
+    <string name="settings_menu_maps">Maps &amp; data</string>
+    <string name="settings_menu_maps_desc">GraphHopper, offline maps, backup</string>
+    <string name="desc_decrease">Decrease</string>
+    <string name="desc_increase">Increase</string>
     <string name="screen_about">About</string>
     <string name="landing_subtitle">Choose the bike for this ride.</string>
     <string name="landing_no_bikes">Add a bike to start using GPS, maps, and ride tracking.</string>
@@ -141,10 +154,6 @@
     <string name="label_portrait">Portrait</string>
     <string name="section_language">Language</string>
     <string name="section_appearance">Appearance</string>
-    <string name="category_ride">Ride</string>
-    <string name="category_appearance">Appearance</string>
-    <string name="category_device">Device</string>
-    <string name="category_maps_data">Maps &amp; data</string>
     <string name="section_theme">Theme</string>
     <string name="section_sidebar">Sidebar</string>
     <string name="section_dashboard">Dashboard</string>
@@ -190,7 +199,6 @@
     <string name="btn_headunit_restore_home">Restore system launcher</string>
     <string name="btn_headunit_open_settings">Open Android settings</string>
     <!-- Device controls -->
-    <string name="section_device_controls">Device controls</string>
     <string name="label_brightness">Brightness</string>
     <string name="label_brightness_auto">Auto brightness</string>
     <string name="label_brightness_auto_desc">Let the device adjust the brightness automatically (device owner).</string>
@@ -203,13 +211,13 @@
     <string name="label_location_toggle">Location</string>
     <string name="label_location_toggle_desc">Turn the device GPS on or off.</string>
     <string name="label_wifi">Wi-Fi</string>
-    <string name="label_wifi_desc">Toggles directly when allowed; otherwise opens the system panel.</string>
+    <string name="label_wifi_desc">Opens the system Wi-Fi panel.</string>
     <string name="label_mobile_data">Mobile data &amp; internet</string>
     <string name="label_mobile_data_desc">Opens the system internet panel.</string>
     <string name="label_bluetooth">Bluetooth</string>
-    <string name="label_bluetooth_desc">Toggles directly when allowed; otherwise opens the system screen.</string>
+    <string name="label_bluetooth_desc">Opens the Bluetooth settings.</string>
     <string name="label_airplane">Airplane mode</string>
-    <string name="label_airplane_desc">Toggles directly when allowed; otherwise opens the system screen.</string>
+    <string name="label_airplane_desc">Opens the airplane mode settings.</string>
     <string name="btn_open">Open</string>
     <string name="label_dnd">Do not disturb</string>
     <string name="label_dnd_desc">Silence notifications while riding.</string>
@@ -267,7 +275,6 @@
 
     <!-- Shared buttons -->
     <string name="btn_save">Save</string>
-    <string name="btn_apply">Apply</string>
     <string name="btn_cancel">Cancel</string>
     <string name="btn_ok">OK</string>
     <string name="btn_download">Download</string>

@@ -1,12 +1,7 @@
-package com.biketrackd.app.ui.components
+package com.biketrackd.app.ui.screens.settings
 
-import android.Manifest
 import android.app.Activity
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,40 +10,36 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.biketrackd.app.R
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.biketrackd.app.ui.components.SettingsActionRow
+import com.biketrackd.app.ui.components.SettingsCard
+import com.biketrackd.app.ui.components.SettingsToggleRow
+import com.biketrackd.app.ui.components.StepperRow
 import com.biketrackd.app.data.DeviceControlsPreferences
 import com.biketrackd.app.headunit.DeviceControls
 import com.biketrackd.app.headunit.HeadunitManager
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 @Composable
-fun DeviceControlsSection() {
+fun SettingsDeviceControlsPage(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val deviceOwner = remember { DeviceControls.isDeviceOwner(context) }
 
     var brightness by remember {
@@ -60,52 +51,30 @@ fun DeviceControlsSection() {
     var mediaVolume by remember { mutableIntStateOf(DeviceControls.getMediaVolume(context)) }
     val mediaMax = remember { DeviceControls.getMediaMaxVolume(context) }
     var locationEnabled by remember { mutableStateOf(DeviceControls.isLocationEnabled(context)) }
-    var wifiEnabled by remember { mutableStateOf(DeviceControls.isWifiEnabled(context)) }
-    var bluetoothEnabled by remember { mutableStateOf(DeviceControls.isBluetoothEnabled(context)) }
-    var airplaneMode by remember { mutableStateOf(DeviceControls.isAirplaneMode(context)) }
     var dndAccess by remember { mutableStateOf(DeviceControls.hasDndAccess(context)) }
     var dndEnabled by remember { mutableStateOf(DeviceControls.isDndOn(context)) }
     var autoDnd by remember { mutableStateOf(DeviceControlsPreferences.isAutoDndOnSession(context)) }
     var batteryIgnored by remember { mutableStateOf(DeviceControls.isIgnoringBatteryOptimizations(context)) }
     var hardening by remember { mutableStateOf(DeviceControlsPreferences.isKioskHardeningEnabled(context)) }
     var showRebootConfirm by remember { mutableStateOf(false) }
-    var pendingBluetoothToggle by remember { mutableStateOf<Boolean?>(null) }
-
-    val bluetoothPermissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        val wanted = pendingBluetoothToggle
-        pendingBluetoothToggle = null
-        if (granted && wanted != null) {
-            scope.launch {
-                if (!DeviceControls.trySetBluetoothEnabled(context, wanted)) {
-                    DeviceControls.openBluetoothSettings(context)
-                } else {
-                    delay(900)
-                    bluetoothEnabled = DeviceControls.isBluetoothEnabled(context)
-                    if (bluetoothEnabled != wanted) DeviceControls.openBluetoothSettings(context)
-                }
-            }
-        } else if (!granted) {
-            DeviceControls.openBluetoothSettings(context)
-        }
-    }
 
     LaunchedEffect(Unit) {
         while (true) {
             delay(1500)
             autoBrightness = DeviceControls.isAutoBrightness(context)
             locationEnabled = DeviceControls.isLocationEnabled(context)
-            wifiEnabled = DeviceControls.isWifiEnabled(context)
-            bluetoothEnabled = DeviceControls.isBluetoothEnabled(context)
-            airplaneMode = DeviceControls.isAirplaneMode(context)
             dndAccess = DeviceControls.hasDndAccess(context)
             dndEnabled = DeviceControls.isDndOn(context)
             batteryIgnored = DeviceControls.isIgnoringBatteryOptimizations(context)
         }
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp),
+    ) {
         if (!deviceOwner) {
             Text(
                 text = stringResource(R.string.control_owner_hint),
@@ -116,32 +85,22 @@ fun DeviceControlsSection() {
         }
 
         // ---- Screen & brightness ----
-        DeviceCard {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.label_brightness),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = "$brightness%",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            Slider(
-                value = brightness.toFloat(),
-                onValueChange = { brightness = it.roundToInt() },
-                onValueChangeFinished = { DeviceControls.setBrightness(context, brightness) },
-                valueRange = 0f..100f,
-                modifier = Modifier.fillMaxWidth(),
+        SettingsCard {
+            StepperRow(
+                title = stringResource(R.string.label_brightness),
+                valueText = "$brightness%",
+                onDecrease = {
+                    brightness = (brightness - 5).coerceAtLeast(0)
+                    DeviceControls.setBrightness(context, brightness)
+                },
+                onIncrease = {
+                    brightness = (brightness + 5).coerceAtMost(100)
+                    DeviceControls.setBrightness(context, brightness)
+                },
+                decreaseEnabled = brightness > 0,
+                increaseEnabled = brightness < 100,
             )
-            ToggleControlRow(
+            SettingsToggleRow(
                 title = stringResource(R.string.label_brightness_auto),
                 description = stringResource(R.string.label_brightness_auto_desc),
                 checked = autoBrightness,
@@ -152,7 +111,7 @@ fun DeviceControlsSection() {
                     }
                 },
             )
-            ToggleControlRow(
+            SettingsToggleRow(
                 title = stringResource(R.string.label_keep_screen_on),
                 description = stringResource(R.string.label_keep_screen_on_desc),
                 checked = keepScreenOn,
@@ -181,31 +140,20 @@ fun DeviceControlsSection() {
         Spacer(modifier = Modifier.height(12.dp))
 
         // ---- Audio ----
-        DeviceCard {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.label_media_volume),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text = "$mediaVolume / $mediaMax",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            Slider(
-                value = mediaVolume.toFloat(),
-                onValueChange = { mediaVolume = it.roundToInt() },
-                onValueChangeFinished = { DeviceControls.setMediaVolume(context, mediaVolume) },
-                valueRange = 0f..mediaMax.coerceAtLeast(1).toFloat(),
-                steps = (mediaMax - 1).coerceAtLeast(0),
-                modifier = Modifier.fillMaxWidth(),
+        SettingsCard {
+            StepperRow(
+                title = stringResource(R.string.label_media_volume),
+                valueText = "$mediaVolume / $mediaMax",
+                onDecrease = {
+                    mediaVolume = (mediaVolume - 1).coerceAtLeast(0)
+                    DeviceControls.setMediaVolume(context, mediaVolume)
+                },
+                onIncrease = {
+                    mediaVolume = (mediaVolume + 1).coerceAtMost(mediaMax)
+                    DeviceControls.setMediaVolume(context, mediaVolume)
+                },
+                decreaseEnabled = mediaVolume > 0,
+                increaseEnabled = mediaVolume < mediaMax,
             )
             TextButton(onClick = {
                 if (mediaVolume > 0) {
@@ -224,8 +172,8 @@ fun DeviceControlsSection() {
         Spacer(modifier = Modifier.height(12.dp))
 
         // ---- Location ----
-        DeviceCard {
-            ToggleControlRow(
+        SettingsCard {
+            SettingsToggleRow(
                 title = stringResource(R.string.label_location_toggle),
                 description = stringResource(R.string.label_location_toggle_desc),
                 checked = locationEnabled,
@@ -242,73 +190,38 @@ fun DeviceControlsSection() {
         Spacer(modifier = Modifier.height(12.dp))
 
         // ---- Connectivity ----
-        DeviceCard {
-            ToggleControlRow(
+        SettingsCard {
+            SettingsActionRow(
                 title = stringResource(R.string.label_wifi),
                 description = stringResource(R.string.label_wifi_desc),
-                checked = wifiEnabled,
-                onCheckedChange = { checked ->
-                    scope.launch {
-                        if (!DeviceControls.trySetWifiEnabled(context, checked)) {
-                            DeviceControls.openWifiPanel(context)
-                        } else {
-                            delay(900)
-                            wifiEnabled = DeviceControls.isWifiEnabled(context)
-                            if (wifiEnabled != checked) DeviceControls.openWifiPanel(context)
-                        }
-                    }
-                },
+                actionLabel = stringResource(R.string.btn_open),
+                onAction = { DeviceControls.openWifiPanel(context) },
             )
-            ActionControlRow(
+            SettingsActionRow(
                 title = stringResource(R.string.label_mobile_data),
                 description = stringResource(R.string.label_mobile_data_desc),
                 actionLabel = stringResource(R.string.btn_open),
                 onAction = { DeviceControls.openInternetPanel(context) },
             )
-            ToggleControlRow(
+            SettingsActionRow(
                 title = stringResource(R.string.label_bluetooth),
                 description = stringResource(R.string.label_bluetooth_desc),
-                checked = bluetoothEnabled,
-                onCheckedChange = { checked ->
-                    if (DeviceControls.hasBluetoothPermission(context)) {
-                        scope.launch {
-                            if (!DeviceControls.trySetBluetoothEnabled(context, checked)) {
-                                DeviceControls.openBluetoothSettings(context)
-                            } else {
-                                delay(900)
-                                bluetoothEnabled = DeviceControls.isBluetoothEnabled(context)
-                                if (bluetoothEnabled != checked) DeviceControls.openBluetoothSettings(context)
-                            }
-                        }
-                    } else {
-                        pendingBluetoothToggle = checked
-                        bluetoothPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
-                    }
-                },
+                actionLabel = stringResource(R.string.btn_open),
+                onAction = { DeviceControls.openBluetoothSettings(context) },
             )
-            ToggleControlRow(
+            SettingsActionRow(
                 title = stringResource(R.string.label_airplane),
                 description = stringResource(R.string.label_airplane_desc),
-                checked = airplaneMode,
-                onCheckedChange = { checked ->
-                    scope.launch {
-                        if (!DeviceControls.trySetAirplaneMode(context, checked)) {
-                            DeviceControls.openAirplaneSettings(context)
-                        } else {
-                            delay(1200)
-                            airplaneMode = DeviceControls.isAirplaneMode(context)
-                            if (airplaneMode != checked) DeviceControls.openAirplaneSettings(context)
-                        }
-                    }
-                },
+                actionLabel = stringResource(R.string.btn_open),
+                onAction = { DeviceControls.openAirplaneSettings(context) },
             )
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // ---- Notifications & battery ----
-        DeviceCard {
-            ToggleControlRow(
+        SettingsCard {
+            SettingsToggleRow(
                 title = stringResource(R.string.label_dnd),
                 description = stringResource(R.string.label_dnd_desc),
                 checked = dndEnabled,
@@ -325,7 +238,7 @@ fun DeviceControlsSection() {
                     Text(stringResource(R.string.btn_grant_access))
                 }
             }
-            ToggleControlRow(
+            SettingsToggleRow(
                 title = stringResource(R.string.label_dnd_auto_session),
                 description = stringResource(R.string.label_dnd_auto_session_desc),
                 checked = autoDnd,
@@ -334,7 +247,7 @@ fun DeviceControlsSection() {
                     DeviceControlsPreferences.setAutoDndOnSession(context, checked)
                 },
             )
-            ActionControlRow(
+            SettingsActionRow(
                 title = stringResource(R.string.label_battery_opt),
                 description = stringResource(
                     if (batteryIgnored) R.string.label_battery_opt_ignored
@@ -356,8 +269,8 @@ fun DeviceControlsSection() {
         Spacer(modifier = Modifier.height(12.dp))
 
         // ---- Kiosk hardening ----
-        DeviceCard {
-            ToggleControlRow(
+        SettingsCard {
+            SettingsToggleRow(
                 title = stringResource(R.string.label_kiosk_hardening),
                 description = stringResource(R.string.label_kiosk_hardening_desc),
                 checked = hardening,
@@ -431,78 +344,3 @@ fun DeviceControlsSection() {
     }
 }
 
-@Composable
-private fun DeviceCard(content: @Composable ColumnScope.() -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-    ) {
-        Column(modifier = Modifier.padding(16.dp), content = content)
-    }
-}
-
-@Composable
-private fun ToggleControlRow(
-    title: String,
-    description: String,
-    checked: Boolean,
-    enabled: Boolean = true,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-    }
-}
-
-@Composable
-private fun ActionControlRow(
-    title: String,
-    description: String,
-    actionLabel: String,
-    onAction: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        TextButton(onClick = onAction) {
-            Text(actionLabel)
-        }
-    }
-}

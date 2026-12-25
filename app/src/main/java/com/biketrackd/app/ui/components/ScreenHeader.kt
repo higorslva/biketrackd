@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,14 +26,25 @@ fun ScreenHeader(
     title: String,
     modifier: Modifier = Modifier,
     onMenuClick: (() -> Unit)? = null,
+    onBackClick: (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
-            .padding(horizontal = if (onMenuClick != null) 4.dp else 16.dp),
+            .padding(horizontal = if (onMenuClick != null || onBackClick != null) 4.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (onBackClick != null) {
+            IconButton(onClick = onBackClick) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.desc_back),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            Spacer(modifier = Modifier.width(4.dp))
+        }
         if (onMenuClick != null) {
             IconButton(onClick = onMenuClick) {
                 Icon(
