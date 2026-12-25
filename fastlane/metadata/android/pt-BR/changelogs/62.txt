@@ -1,0 +1,4 @@
+- Controles do aparelho no modo headunit: brilho, volume, localização, não perturbe, não perturbe automático na sessão, bateria, quiosque reforçado, apagar tela e reiniciar
+- Atalhos de Wi-Fi, dados móveis, Bluetooth e modo avião (abrem os painéis do sistema)
+- Configurações reorganizadas em menu de ícones e subtelas com botões -/+
+- Correção: botão de menu na tela de Apps com a barra lateral oculta

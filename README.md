@@ -36,6 +36,7 @@ A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + 
 - **Sidebar** — always visible or hidden (opened with the menu button)
 - **Burn-in Protection** — dimming options for bike dashboard use
 - **Backup & Restore** — export/import all data as a JSON file
+- **Device Controls** — brightness, media volume, location, do not disturb (auto DND on session), battery optimization exemption, screen off, reboot, kiosk hardening, and shortcuts for Wi-Fi, mobile data, Bluetooth, and airplane mode
 - **Headunit Mode** — home app (launcher), kiosk mode, and auto-open on the dashboard
 
 ## Tech Stack
@@ -60,7 +61,7 @@ A cycling speedometer and GPS tracker for Android. Built with Jetpack Compose + 
 - **BIKES** — manage bikes and parts with wear tracking
 - **MAINT. (MANUT.)** — parts list with wear alerts and maintenance suggestions
 - **STATS (ESTAT)** — session history with map detail, GPX export, records, and monthly chart
-- **SETTINGS (OPÇÕES)** — units, orientation, dashboard layout, apps grid, headunit/kiosk, theme, font size, language, bike lane speed limit, burn-in protection, offline maps, GraphHopper API key, and backup/restore
+- **SETTINGS (OPÇÕES)** — icon menu with sub-screens: ride session/max speed/bike lane limit, appearance (theme, units, orientation, dashboard layout, font size, burn-in), device (language, apps launcher, sidebar, headunit/kiosk), device controls (brightness, volume, location, DND, battery, connectivity shortcuts, kiosk hardening), and maps & data (GraphHopper, offline maps, backup/restore)
 - **ABOUT (SOBRE)** — app info, license, and credits
 
 ## Screenshots

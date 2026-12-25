@@ -36,6 +36,7 @@ Um ciclocomputador com velocímetro e rastreador GPS para Android. Feito com Jet
 - **Barra lateral** — sempre visível ou oculta (aberta pelo botão de menu)
 - **Proteção contra burn-in** — opções de escurecimento para uso como painel na bike
 - **Backup e restauração** — exporte/importe todos os dados em um arquivo JSON
+- **Controles do aparelho** — brilho, volume de mídia, localização, não perturbe (também automático ao iniciar sessão), isenção de otimização de bateria, apagar tela, reiniciar, quiosque reforçado e atalhos para Wi‑Fi, dados móveis, Bluetooth e modo avião
 - **Modo headunit** — app de início (launcher), modo quiosque e abertura direta no painel
 
 ## Tecnologias
@@ -60,7 +61,7 @@ Um ciclocomputador com velocímetro e rastreador GPS para Android. Feito com Jet
 - **BIKES** — gerencie bikes e peças com acompanhamento de desgaste
 - **MANUT.** — lista de peças com alertas de desgaste e sugestões de manutenção
 - **ESTAT** — histórico de sessões com detalhe no mapa, exportação GPX, recordes e gráfico mensal
-- **OPÇÕES** — unidades, orientação, layout do painel, grade de apps, headunit/quiosque, tema, fonte, idioma, limite de ciclovia, burn-in, mapas offline, chave GraphHopper e backup/restauração
+- **OPÇÕES** — menu de ícones com subtelas: pedalada (sessão, velocidade máxima, limite de ciclovia), aparência (tema, unidades, orientação, painel, fonte, burn-in), aparelho (idioma, lançador de apps, barra lateral, headunit/quiosque), controles do aparelho (brilho, volume, localização, não perturbe, bateria, atalhos de conectividade, quiosque reforçado) e mapas e dados (GraphHopper, mapas offline, backup/restauração)
 - **SOBRE** — informações do app, licença e créditos
 
 ## Prints

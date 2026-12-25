@@ -23,6 +23,10 @@ Funcionalidades:
 • Múltiplos idiomas (português, inglês)
 • Backup e restauração dos dados em JSON
 • Modo headunit: app de início, modo quiosque e abertura direta no painel
+• Controles do aparelho: brilho, volume de mídia, localização, não perturbe (também automático ao iniciar sessão), isenção de otimização de bateria, apagar tela e reiniciar
+• Atalhos para Wi-Fi, dados móveis, Bluetooth e modo avião (abrem os painéis do sistema)
+• Quiosque reforçado com restrições do sistema (device owner)
+• Configurações organizadas em menu de ícones com subtelas e botões +/-
 
 Serviços de rede:
 • Open-Meteo para exibição do clima

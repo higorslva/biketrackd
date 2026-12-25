@@ -23,6 +23,10 @@ Features:
 • Multiple languages (English, Portuguese)
 • Backup and restore of all data as JSON
 • Headunit mode: home app, kiosk mode, and auto-open on the dashboard
+• Device controls: brightness, media volume, location, do not disturb (also automatic on session start), battery optimization exemption, screen off, and reboot
+• Shortcuts for Wi-Fi, mobile data, Bluetooth, and airplane mode (open system panels)
+• Kiosk hardening with system restrictions (device owner)
+• Settings organized into an icon menu with sub-screens and +/- buttons
 
 Network services:
 • Open-Meteo for weather display
