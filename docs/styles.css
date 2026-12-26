@@ -250,7 +250,7 @@ a {
 
 .hero-mockup {
   margin-top: 48px;
-  max-width: 280px;
+  max-width: 620px;
   width: 100%;
 }
 
@@ -393,6 +393,49 @@ a {
   font-weight: 400;
   color: #86868B;
   line-height: 1.6;
+}
+
+.feature-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 56px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ─── STATS SCREENSHOT & SCREENS GALLERY ─── */
+
+.stats-screenshot {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.stats-screenshot .mockup-frame {
+  max-width: 640px;
+  width: 100%;
+}
+
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 28px;
+}
+
+.screen-card {
+  margin: 0;
+}
+
+.screen-card .mockup-frame {
+  width: 100%;
+}
+
+.screen-card figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #86868B;
+  text-align: center;
 }
 
 /* ─── STATS GRID ─── */
@@ -576,6 +619,11 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .feature-list-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
   .section {
     padding: 72px 0;
   }
@@ -619,7 +667,7 @@ a {
   }
 
   .hero-mockup {
-    max-width: 200px;
+    max-width: 100%;
   }
 
   .features-grid {
@@ -628,6 +676,14 @@ a {
 
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+
+  .screens-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-screenshot .mockup-frame {
+    max-width: 100%;
   }
 
   .section {
