@@ -4,6 +4,15 @@
     <string name="app_name">BikeTrackd</string>
 
     <!-- Sidebar -->
+    <string name="desc_sidebar_apps">APPS</string>
+    <string name="screen_apps">Apps</string>
+    <string name="label_no_apps">Nenhum app encontrado</string>
+    <string name="section_apps">Lan\u00e7ador de apps</string>
+    <string name="label_grid_size_desc">Tamanho da grade de ícones do lançador de apps.</string>
+    <string name="label_grid_small">Pequena</string>
+    <string name="label_grid_medium">Média</string>
+    <string name="label_grid_large">Grande</string>
+    <string name="label_grid_larger">Maior</string>
     <string name="desc_sidebar_stats">ESTAT</string>
     <string name="desc_sidebar_gps">GPS</string>
     <string name="desc_sidebar_panel">PAINEL</string>
@@ -17,6 +26,19 @@
     <string name="screen_bikes">Bikes</string>
     <string name="screen_maintenance">Manuten\u00e7\u00e3o</string>
     <string name="screen_settings">Configura\u00e7\u00f5es</string>
+    <!-- Settings menu -->
+    <string name="settings_menu_ride">Pedalada</string>
+    <string name="settings_menu_ride_desc">Sess\u00e3o, velocidade m\u00e1xima, limite de ciclovia</string>
+    <string name="settings_menu_appearance">Apar\u00eancia</string>
+    <string name="settings_menu_appearance_desc">Tema, unidades, orienta\u00e7\u00e3o, painel, fonte</string>
+    <string name="settings_menu_device">Aparelho</string>
+    <string name="settings_menu_device_desc">Idioma, apps, barra lateral, headunit</string>
+    <string name="settings_menu_controls">Controles do aparelho</string>
+    <string name="settings_menu_controls_desc">Brilho, som, localiza\u00e7\u00e3o, conectividade, N\u00e3o perturbe</string>
+    <string name="settings_menu_maps">Mapas e dados</string>
+    <string name="settings_menu_maps_desc">GraphHopper, mapas offline, backup</string>
+    <string name="desc_decrease">Diminuir</string>
+    <string name="desc_increase">Aumentar</string>
     <string name="screen_about">Sobre</string>
     <string name="landing_subtitle">Escolha a bicicleta desta pedalada.</string>
     <string name="landing_no_bikes">Adicione uma bicicleta para usar o GPS, o mapa e registrar pedaladas.</string>
@@ -118,7 +140,7 @@
     <string name="label_streak_day">dia</string>
     <string name="label_streak_days">dias</string>
     <string name="label_last_date">\u00daltima: %s</string>
-    <string name="section_config">Configura\u00e7\u00f5es</string>
+    <string name="section_config">Velocidade</string>
     <string name="label_max_speed">Velocidade M\u00e1xima</string>
     <string name="section_speed_limit">\ud83d\udeb2 Limite de Ciclovia</string>
     <string name="label_enable_warning">Ativar aviso</string>
@@ -132,6 +154,8 @@
     <string name="label_portrait">Retrato</string>
     <string name="section_language">Idioma</string>
     <string name="section_appearance">Apar\u00eancia</string>
+    <string name="section_theme">Tema</string>
+    <string name="section_sidebar">Barra lateral</string>
     <string name="section_dashboard">Painel</string>
     <string name="dashboard_layout_desc">Escolha o layout da tela de painel.</string>
     <string name="dashboard_layout_standard">Padrão</string>
@@ -160,6 +184,57 @@
     <string name="about_license">Licenciado sob MIT</string>
     <string name="about_fonts">Fonte: Manrope (SIL Open Font License 1.1)</string>
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
+    <!-- Headunit -->
+    <string name="section_headunit">Headunit</string>
+    <string name="label_sidebar_always_visible">Barra lateral sempre visível</string>
+    <string name="label_sidebar_always_visible_desc">Desligado: oculta, aberta pelo botão de menu.</string>
+    <string name="label_headunit_kiosk">Modo quiosque</string>
+    <string name="label_headunit_kiosk_desc">Trava o aparelho no BikeTrackd ao iniciar.</string>
+    <string name="label_headunit_not_owner">O quiosque total (sem gesto de sa\u00edda) exige device owner. O pin da tela ainda funciona.</string>
+    <string name="btn_headunit_help">Como ativar o quiosque total</string>
+    <string name="headunit_owner_command">Rode uma vez via adb num aparelho sem contas:\n\nadb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver\n\nUse um aparelho dedicado para o quiosque total.</string>
+    <string name="btn_headunit_set_home">Definir como app de in\u00edcio</string>
+    <string name="btn_headunit_restore_home">Restaurar o launcher do sistema</string>
+    <string name="btn_headunit_open_settings">Abrir configura\u00e7\u00f5es do Android</string>
+    <!-- Device controls -->
+    <string name="label_brightness">Brilho</string>
+    <string name="label_brightness_auto">Brilho autom\u00e1tico</string>
+    <string name="label_brightness_auto_desc">Deixa o aparelho ajustar o brilho automaticamente (device owner).</string>
+    <string name="label_keep_screen_on">Manter tela ligada</string>
+    <string name="label_keep_screen_on_desc">Mant\u00e9m a tela sempre acesa enquanto o app est\u00e1 em uso.</string>
+    <string name="btn_screen_off">Apagar tela</string>
+    <string name="label_media_volume">Volume de m\u00eddia</string>
+    <string name="btn_mute">Mudo</string>
+    <string name="btn_unmute">Ativar som</string>
+    <string name="label_location_toggle">Localiza\u00e7\u00e3o</string>
+    <string name="label_location_toggle_desc">Liga ou desliga o GPS do aparelho.</string>
+    <string name="label_wifi">Wi-Fi</string>
+    <string name="label_wifi_desc">Abre o painel de Wi-Fi do sistema.</string>
+    <string name="label_mobile_data">Dados m\u00f3veis e internet</string>
+    <string name="label_mobile_data_desc">Abre o painel de internet do sistema.</string>
+    <string name="label_bluetooth">Bluetooth</string>
+    <string name="label_bluetooth_desc">Abre as configura\u00e7\u00f5es de Bluetooth.</string>
+    <string name="label_airplane">Modo avi\u00e3o</string>
+    <string name="label_airplane_desc">Abre as configura\u00e7\u00f5es de modo avi\u00e3o.</string>
+    <string name="btn_open">Abrir</string>
+    <string name="label_dnd">N\u00e3o perturbe</string>
+    <string name="label_dnd_desc">Silencia notifica\u00e7\u00f5es durante a pedalada.</string>
+    <string name="btn_grant_access">Conceder acesso</string>
+    <string name="label_dnd_auto_session">N\u00e3o perturbe ao iniciar sess\u00e3o</string>
+    <string name="label_dnd_auto_session_desc">Ativa o n\u00e3o perturbe ao iniciar uma sess\u00e3o e desativa ao parar.</string>
+    <string name="label_battery_opt">Otimiza\u00e7\u00e3o de bateria</string>
+    <string name="label_battery_opt_active">Ativa \u2014 o Android pode pausar o app em segundo plano.</string>
+    <string name="label_battery_opt_ignored">Ignorada \u2014 o app roda sem restri\u00e7\u00f5es de bateria.</string>
+    <string name="btn_battery_ignore">Desativar otimiza\u00e7\u00e3o</string>
+    <string name="label_kiosk_hardening">Quiosque refor\u00e7ado</string>
+    <string name="label_kiosk_hardening_desc">Aplica restri\u00e7\u00f5es do sistema enquanto o quiosque est\u00e1 ativo: bloqueia di\u00e1logos de erro, modo seguro, controle de apps, usu\u00e1rios, chamadas/SMS, m\u00eddia externa e tethering; desativa a barra de status e a tela de bloqueio.</string>
+    <string name="label_hardening_not_owner">O quiosque refor\u00e7ado exige device owner.</string>
+    <string name="btn_clear_restrictions">Limpar restri\u00e7\u00f5es</string>
+    <string name="btn_reboot">Reiniciar aparelho</string>
+    <string name="dialog_reboot_title">Reiniciar aparelho?</string>
+    <string name="dialog_reboot_message">O aparelho vai reiniciar e abrir o BikeTrackd novamente.</string>
+    <string name="btn_reboot_confirm">Reiniciar</string>
+    <string name="control_owner_hint">Controles que exigem device owner precisam do app como device owner.</string>
     <string name="about_data_licenses">Licen\u00e7as de dados</string>
     <string name="about_credit_osm">Dados do mapa \u00a9 OpenStreetMap contributors (ODbL)</string>
     <string name="about_credit_openfreemap">Tiles e estilo do mapa por OpenFreeMap</string>
@@ -198,7 +273,6 @@
 
     <!-- Shared buttons -->
     <string name="btn_save">Salvar</string>
-    <string name="btn_apply">Aplicar</string>
     <string name="btn_cancel">Cancelar</string>
     <string name="btn_ok">OK</string>
     <string name="btn_download">Baixar</string>

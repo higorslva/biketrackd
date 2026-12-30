@@ -85,7 +85,7 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun BikesScreen(onMenuClick: () -> Unit, modifier: Modifier = Modifier) {
+fun BikesScreen(onMenuClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val dao = remember { AppDatabase.getInstance(context).bikeDao() }
     val scope = rememberCoroutineScope()

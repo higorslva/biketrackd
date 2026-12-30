@@ -1,0 +1,8 @@
+- App launcher with configurable grid size
+- GPX import with preview and bike selection
+- Session detail with map, stats, and export
+- Elevation and moving time in sessions; per-bike stats
+- Two dashboard layouts (Standard and Instruments)
+- Fixed or hidden sidebar; headunit/kiosk mode
+- Settings organized by categories
+- Fixed map zoom when enabling the GPS split panel

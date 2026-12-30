@@ -1,0 +1,4 @@
+- Device controls for headunit mode: brightness, volume, location, do not disturb, auto DND on session, battery, kiosk hardening, screen off and reboot
+- Wi-Fi, mobile data, Bluetooth and airplane mode shortcuts (open system panels)
+- Settings reorganized into an icon menu and sub-screens with -/+ steppers
+- Fix: menu button on the Apps screen when the sidebar is hidden

@@ -122,6 +122,9 @@ private fun GaugeCaption(text: String) {
         text = text,
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        softWrap = false,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
     )
 }
 
@@ -129,20 +132,22 @@ private fun GaugeCaption(text: String) {
 fun DashboardStandard(
     state: DashboardState,
     modifier: Modifier = Modifier,
+    showMenuChip: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val availableWidth = maxWidth
         if (maxHeight > maxWidth) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 56.dp, bottom = 8.dp),
+                    .padding(horizontal = 16.dp)
+                    .padding(top = if (showMenuChip) 56.dp else 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 WarningLightsRow(state)
 
-                SpeedGauge(state, 260.dp)
+                SpeedGauge(state, minOf(260.dp, availableWidth * 0.72f))
 
                 ClockChip()
 
@@ -303,20 +308,19 @@ fun DashboardStandard(
 fun DashboardCluster(
     state: DashboardState,
     modifier: Modifier = Modifier,
+    showMenuChip: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val availableWidth = maxWidth
         if (maxHeight > maxWidth) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 48.dp, bottom = 8.dp),
+                    .padding(horizontal = 8.dp)
+                    .padding(top = 12.dp, bottom = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                StatusStrip(
-                    state = state,
-                    warningsStartPadding = 56.dp,
-                )
+                StatusStrip(state = state, warningsStartPadding = if (showMenuChip) 72.dp else 0.dp)
 
                 Column(
                     modifier = Modifier
@@ -325,10 +329,12 @@ fun DashboardCluster(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
+                val smallGauge = minOf(76.dp, availableWidth * 0.20f)
+                val speedGauge = minOf(210.dp, availableWidth * 0.54f)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(220.dp),
+                        .height(speedGauge),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -336,20 +342,20 @@ fun DashboardCluster(
                         BatteryGauge(
                             level = state.batteryLevel,
                             isCharging = state.isBatteryCharging,
-                            modifier = Modifier.size(80.dp),
+                            modifier = Modifier.size(smallGauge),
                             strokeWidth = 5.dp,
                             valueSize = 18,
                         )
                         GaugeCaption(stringResource(R.string.label_battery))
                     }
 
-                    SpeedGauge(state, 220.dp, strokeWidth = 11.dp)
+                    SpeedGauge(state, speedGauge, strokeWidth = 11.dp)
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         SlopeGauge(
                             slope = state.location.slope,
                             hasFix = state.location.hasFix,
-                            modifier = Modifier.size(80.dp),
+                            modifier = Modifier.size(smallGauge),
                             strokeWidth = 5.dp,
                             valueSize = 18,
                         )
@@ -359,6 +365,7 @@ fun DashboardCluster(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
+                val valuesSize = if (availableWidth < 400.dp) 12 else 15
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -369,30 +376,30 @@ fun DashboardCluster(
                         label = stringResource(R.string.label_altitude),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatAltitude(state.location.altitude.toFloat(), state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_max),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatSpeed(state.location.maxSpeedKmh, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_distance),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatLongDistance(state.location.totalDistanceMeters, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_total),
                         value = if (state.location.hasFix)
                             UnitFormatter.formatTotalDistance(state.location.totalOdometerMeters, state.unitSystem) else "--",
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                     DataValue(
                         label = stringResource(R.string.label_time),
                         value = formatElapsed(state.location.elapsedSeconds),
-                        valueSize = 15,
+                        valueSize = valuesSize,
                     )
                 }
                 }
@@ -403,10 +410,7 @@ fun DashboardCluster(
                     .fillMaxSize()
                     .padding(horizontal = 32.dp, vertical = 8.dp),
             ) {
-                StatusStrip(
-                    state = state,
-                    warningsStartPadding = 48.dp,
-                )
+                StatusStrip(state = state, warningsStartPadding = if (showMenuChip) 48.dp else 0.dp)
 
                 Row(
                     modifier = Modifier

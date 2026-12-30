@@ -1,265 +1,289 @@
 const i18n = {
   "pt-BR": {
     meta: {
-      title: "BikeTrackd — Computador de bike open-source",
-      description: "BikeTrackd — Seu computador de bike open-source. Velocímetro, GPS tracker e manutenção de bicicleta, offline e sem anúncios."
+      title: "BikeTrackd — velocímetro e GPS para bike, código aberto",
+      description: "Velocímetro, GPS com mapas offline, gravação de pedaladas e controle de manutenção para Android. Código aberto (MIT), sem anúncios."
     },
     nav: {
       features: "Recursos",
-      speedometer: "Velocímetro",
-      opensource: "Open Source",
-      download: "Download"
+      speedometer: "Painel",
+      screens: "Telas",
+      opensource: "Código aberto",
+      download: "Baixar"
     },
     hero: {
-      badge: "Open Source",
-      subtitle: "Seu computador de bike completo,<br>offline e sem anúncios.",
+      badge: "Código aberto",
+      subtitle: "Velocímetro, mapa offline e gravação de pedaladas<br>em um app só, sem conta e sem anúncios.",
       ctaDownload: "Baixar APK",
       ctaGithub: "GitHub",
       ctaFDroid: "Baixar na F-Droid"
     },
     features: {
       label: "Recursos",
-      title: "Tudo que você precisa,<br>nada que você não precise.",
-      speedometer: {
-        title: "Velocímetro Digital",
-        desc: "Arco animado com gradiente de velocidade, mostrador digital em estilo 7-segmentos, alertas visuais de bateria, GPS, temperatura e manutenção."
+      title: "O que o app faz",
+      dashboard: {
+        title: "Painel",
+        desc: "Velocidade em tempo real com dois layouts: Padrão ou Instrumentos. Mostra bateria, inclinação, altitude, distância, tempo, relógio e clima."
       },
       gps: {
-        title: "GPS & Mapas",
-        desc: "Mapa interativo com MapLibre, trilha em tempo real, rotas A→B via GraphHopper, mapas offline para economizar dados."
+        title: "Mapa e rotas",
+        desc: "Mapa MapLibre com trilha em tempo real, modo seguir e rota até um destino via GraphHopper. Dá para baixar uma região de 40 km e usar sem internet."
       },
-      bikes: {
-        title: "Bikes & Peças",
-        desc: "Cadastre múltiplas bicicletas, acompanhe desgaste de pneus, correntes e pastilhas com alertas visuais de manutenção."
+      sessions: {
+        title: "Pedaladas e GPX",
+        desc: "Grava distância, velocidade média e máxima, duração, elevação e tempo em movimento. Importa e exporta GPX e abre cada pedalada em tela cheia com o trajeto no mapa."
       },
       stats: {
         title: "Estatísticas",
-        desc: "Gráficos semanais e mensais, recordes pessoais, streak tracking, exportação de sessões em GPX e backup completo em JSON."
+        desc: "Histórico de pedaladas, recordes pessoais, gráfico mensal e resumo por bicicleta."
       },
-      offline: {
-        title: "Modo Offline",
-        desc: "Funciona completamente sem internet. Mapas, tracking e histórico salvos no dispositivo. Sua privacidade em primeiro lugar."
+      bikes: {
+        title: "Bikes e manutenção",
+        desc: "Cadastre suas bicicletas e peças (pneu, corrente, pastilha…) e acompanhe o desgaste pelos km rodados, com aviso no painel quando passar de 90%."
       },
-      noads: {
-        title: "Sem Anúncios",
-        desc: "100% gratuito e open-source (MIT). Sem rastreamento, sem coleta de dados, sem surpresas. Apenas você e sua bike."
+      headunit: {
+        title: "Headunit e quiosque",
+        desc: "Use um celular velho como painel fixo: app de início, modo quiosque travando o aparelho no app, atalhos para outros apps e controles de brilho, volume, localização e Não perturbe."
       }
     },
-    speedometer: {
-      label: "Destaque",
-      title: "Velocímetro<br>projetado para performance.",
-      arc: {
-        title: "Arco animado",
-        desc: "Gradiente de verde a vermelho conforme a velocidade aumenta, com escala configurável até 120 km/h."
+    panel: {
+      label: "Painel",
+      title: "Um painel pra ler de relance",
+      layouts: {
+        title: "Dois layouts",
+        desc: "Padrão (velocidade grande, relógio e seis indicadores) ou Instrumentos (velocímetro redondo com bateria e inclinação dos lados)."
       },
-      display: {
-        title: "Mostrador digital",
-        desc: "Fonte 7-segmentos para leitura rápida, com suporte a unidades métricas e imperiais."
+      arc: {
+        title: "Dígitos grandes",
+        desc: "Velocidade em fonte de 7 segmentos e um arco que vai do verde ao vermelho. A escala máxima é ajustável de 20 a 100 km/h."
       },
       alerts: {
-        title: "5 alertas visuais",
-        desc: "BAT (bateria), ENG (movimento), GPS (sinal), TMP (temperatura), MR (manutenção) — cores e blinking indicators."
+        title: "Avisos na própria tela",
+        desc: "Cinco indicadores (bateria, sessão, GPS, temperatura e manutenção) que mudam de cor e piscam quando algo precisa de atenção, além do aviso de limite de ciclovia."
       },
-      landscape: {
-        title: "Modo paisagem",
-        desc: "Layout otimizado para portrait e landscape, com mini velocímetro no modo dividido com o mapa."
+      screen: {
+        title: "Retrato ou paisagem",
+        desc: "O layout se adapta à orientação, com brilho ajustável e modo burn-in para não marcar a tela OLED."
       }
     },
     gps: {
-      label: "Navegação",
-      title: "Mapas offline,<br>liberdade total.",
+      label: "Mapa",
+      title: "Mapa, trilha e rotas A→B",
       maplibre: {
-        title: "MapLibre GL",
-        desc: "Mapas vetoriais gratuitos via OpenFreeMap, sem necessidade de API key."
+        title: "MapLibre + OpenFreeMap",
+        desc: "Mapa vetorial com dados do OpenStreetMap, sem precisar de chave de API."
       },
       offline: {
-        title: "Download offline",
-        desc: "Baixe mapas de qualquer cidade em um raio de 40km para usar sem internet."
+        title: "Mapas offline",
+        desc: "Baixe a região ao redor da sua posição (ou de uma cidade, pela busca) e use sem internet. Raio de 40 km, zoom 10 a 15."
       },
       routing: {
         title: "Rotas A→B",
-        desc: "Toque e segure no mapa para definir destino. Roteamento com GraphHopper e auto-rerota."
+        desc: "Toque e segure no mapa para marcar o destino. A rota usa GraphHopper (com sua chave gratuita) e é recalculada se você sair do caminho."
       },
       splitscreen: {
-        title: "Split-screen",
-        desc: "Velocímetro e mapa lado a lado no modo paisagem para máxima informação."
+        title: "Mapa com o velocímetro",
+        desc: "No modo dividido o mapa ocupa 65% da tela e o velocímetro compacto fica no restante, em retrato ou paisagem."
       }
     },
     stats: {
-      label: "Acompanhamento",
-      title: "Dados que importam,<br>gráficos que motivam.",
+      label: "Estatísticas",
+      title: "Acompanhe o que você pedala",
       totalDist: {
         title: "Distância total",
-        desc: "Por sessão e acumulada por bike"
+        desc: "Por pedalada e somada por bicicleta"
       },
       records: {
         title: "Recordes pessoais",
-        desc: "Melhor distância, tempo, velocidade média e máxima"
+        desc: "Maior distância, mais tempo, melhor média e maior velocidade"
       },
       streaks: {
-        title: "Streaks",
-        desc: "Sequência de dias pedalando"
+        title: "Sequência",
+        desc: "Dias seguidos pedalando"
       },
       charts: {
         title: "Gráficos",
-        desc: "Barras semanais/mensais + linha de velocidade por sessão"
+        desc: "Distância por semana e por mês, além da velocidade em cada pedalada"
       },
       export: {
-        title: "Exportação",
-        desc: "GPX por sessão e backup JSON completo"
+        title: "Exportar",
+        desc: "GPX de cada pedalada ou backup completo em JSON"
       },
       maintenance: {
         title: "Manutenção",
-        desc: "KM acumulado automaticamente nas peças cadastradas"
+        desc: "Os km rodados entram automaticamente no desgaste das peças"
       }
     },
+    screens: {
+      label: "Telas",
+      title: "Algumas telas do app",
+      home: "Escolha da bicicleta",
+      apps: "Lançador de apps",
+      bikes: "Bikes",
+      maintenance: "Manutenção",
+      settings: "Configurações",
+      about: "Sobre"
+    },
     opensource: {
-      label: "Open Source",
-      title: "Construído com a comunidade,<br>para a comunidade.",
+      label: "Código aberto",
+      title: "Código aberto, licença MIT",
       badgeMIT: "Licença MIT",
       badgeKotlin: "Kotlin + Jetpack Compose",
       badgeMapLibre: "MapLibre GL",
       badgeFDroid: "F-Droid",
-      text: "BikeTrackd é <strong>100% gratuito e open-source</strong>. Sem anúncios, sem rastreamento, sem taxas. Você pode verificar o código, sugerir mudanças e contribuir com o projeto.",
+      text: "O BikeTrackd é open source (MIT) e não tem anúncios nem coleta de dados. O código fica no GitHub — dá pra ler, apontar problemas e mandar sua contribuição.",
       ctaGithub: "Ver no GitHub",
       ctaReleases: "Última versão",
       ctaFDroid: "Baixar na F-Droid"
     },
     footer: {
       author: "Autor",
-      copy: "Distribuído sob licença MIT. Feito com dedicação para a comunidade ciclista."
+      wiki: "Wiki",
+      copy: "Licença MIT · feito por Higor Silva"
     }
   },
 
   "en-US": {
     meta: {
-      title: "BikeTrackd — Open-source bike computer",
-      description: "BikeTrackd — Your open-source bike computer. Speedometer, GPS tracker and bicycle maintenance, offline and ad-free."
+      title: "BikeTrackd — open-source bike speedometer and GPS",
+      description: "Speedometer, GPS with offline maps, ride recording, and bike maintenance for Android. Open source (MIT), no ads."
     },
     nav: {
       features: "Features",
-      speedometer: "Speedometer",
-      opensource: "Open Source",
+      speedometer: "Dashboard",
+      screens: "Screens",
+      opensource: "Open source",
       download: "Download"
     },
     hero: {
-      badge: "Open Source",
-      subtitle: "Your complete bike computer,<br>offline and ad-free.",
+      badge: "Open source",
+      subtitle: "Speedometer, offline map, and ride tracking<br>in one app. No account, no ads.",
       ctaDownload: "Download APK",
       ctaGithub: "GitHub",
       ctaFDroid: "Get it on F-Droid"
     },
     features: {
       label: "Features",
-      title: "Everything you need,<br>nothing you don't.",
-      speedometer: {
-        title: "Digital Speedometer",
-        desc: "Animated arc with speed gradient, 7-segment digital display, visual alerts for battery, GPS, temperature and maintenance."
+      title: "What the app does",
+      dashboard: {
+        title: "Dashboard",
+        desc: "Live speed with two layouts: Standard or Instruments. Shows battery, slope, altitude, distance, time, clock, and weather."
       },
       gps: {
-        title: "GPS & Maps",
-        desc: "Interactive map with MapLibre, real-time trail, A→B routing via GraphHopper, offline maps to save data."
+        title: "Map & routing",
+        desc: "MapLibre map with a live trail, follow mode, and A→B routing via GraphHopper. You can download a 40 km area and use it offline."
       },
-      bikes: {
-        title: "Bikes & Parts",
-        desc: "Register multiple bikes, track wear on tires, chains and brake pads with visual maintenance alerts."
+      sessions: {
+        title: "Rides & GPX",
+        desc: "Records distance, average and max speed, duration, elevation, and moving time. Imports and exports GPX and opens each ride fullscreen with the route on the map."
       },
       stats: {
         title: "Statistics",
-        desc: "Weekly and monthly charts, personal records, streak tracking, GPX session export and full JSON backup."
+        desc: "Ride history, personal records, a monthly chart, and a summary per bike."
       },
-      offline: {
-        title: "Offline Mode",
-        desc: "Works completely without internet. Maps, tracking and history saved on device. Your privacy comes first."
+      bikes: {
+        title: "Bikes & maintenance",
+        desc: "Add your bikes and parts (tires, chain, brake pads…) and track wear from the km you ride, with a dashboard warning past 90%."
       },
-      noads: {
-        title: "No Ads",
-        desc: "100% free and open-source (MIT). No tracking, no data collection, no surprises. Just you and your bike."
+      headunit: {
+        title: "Headunit & kiosk",
+        desc: "Turn an old phone into a fixed dashboard: home app, kiosk mode locking the device to the app, shortcuts to other apps, and brightness, volume, location, and Do Not Disturb controls."
       }
     },
-    speedometer: {
-      label: "Highlight",
-      title: "Speedometer<br>built for performance.",
-      arc: {
-        title: "Animated arc",
-        desc: "Green-to-red gradient as speed increases, with configurable scale up to 120 km/h."
+    panel: {
+      label: "Dashboard",
+      title: "A dashboard you can read at a glance",
+      layouts: {
+        title: "Two layouts",
+        desc: "Standard (large speed, clock, and six data fields) or Instruments (round speedometer with battery and slope gauges on the sides)."
       },
-      display: {
-        title: "Digital display",
-        desc: "7-segment font for quick reading, with support for metric and imperial units."
+      arc: {
+        title: "Large digits",
+        desc: "Speed in a 7-segment font with an arc that shifts from green to red. Top scale is adjustable from 20 to 100 km/h."
       },
       alerts: {
-        title: "5 visual alerts",
-        desc: "BAT (battery), ENG (motion), GPS (signal), TMP (temperature), MR (maintenance) — colors and blinking indicators."
+        title: "Warnings on screen",
+        desc: "Five indicators (battery, session, GPS, temperature, and maintenance) that change color and blink when something needs attention, plus the bike lane limit banner."
       },
-      landscape: {
-        title: "Landscape mode",
-        desc: "Layout optimized for portrait and landscape, with mini speedometer in split-screen mode with the map."
+      screen: {
+        title: "Portrait or landscape",
+        desc: "The layout adapts to orientation, with adjustable brightness and a burn-in mode for OLED screens."
       }
     },
     gps: {
-      label: "Navigation",
-      title: "Offline maps,<br>complete freedom.",
+      label: "Map",
+      title: "Map, trail, and A→B routes",
       maplibre: {
-        title: "MapLibre GL",
-        desc: "Free vector maps via OpenFreeMap, no API key required."
+        title: "MapLibre + OpenFreeMap",
+        desc: "Vector map with OpenStreetMap data, no API key needed."
       },
       offline: {
-        title: "Offline download",
-        desc: "Download maps for any city within a 40km radius to use without internet."
+        title: "Offline maps",
+        desc: "Download the area around your position (or a city from search) and use it without internet. 40 km radius, zoom 10–15."
       },
       routing: {
-        title: "A→B Routing",
-        desc: "Long-press on the map to set a destination. Routing with GraphHopper and auto-rerouting."
+        title: "A→B routes",
+        desc: "Long-press the map to set a destination. Routing uses GraphHopper (with your free key) and recalculates if you leave the route."
       },
       splitscreen: {
-        title: "Split-screen",
-        desc: "Speedometer and map side by side in landscape mode for maximum information."
+        title: "Map with the compact speedometer",
+        desc: "In split mode the map takes 65% of the screen and the compact speedometer fills the rest, portrait or landscape."
       }
     },
     stats: {
-      label: "Tracking",
-      title: "Data that matters,<br>charts that motivate.",
+      label: "Statistics",
+      title: "Keep track of your rides",
       totalDist: {
         title: "Total distance",
-        desc: "Per session and accumulated per bike"
+        desc: "Per ride and summed per bike"
       },
       records: {
         title: "Personal records",
-        desc: "Best distance, time, average and max speed"
+        desc: "Longest ride, longest time, best average, top speed"
       },
       streaks: {
-        title: "Streaks",
+        title: "Streak",
         desc: "Consecutive days riding"
       },
       charts: {
         title: "Charts",
-        desc: "Weekly/monthly bars + speed line per session"
+        desc: "Distance by week and month, plus speed for each ride"
       },
       export: {
         title: "Export",
-        desc: "GPX per session and full JSON backup"
+        desc: "GPX per ride or a full JSON backup"
       },
       maintenance: {
         title: "Maintenance",
-        desc: "KM automatically accumulated on registered parts"
+        desc: "Ridden km are added to part wear automatically"
       }
     },
+    screens: {
+      label: "Screens",
+      title: "Some screens from the app",
+      home: "Bike selection",
+      apps: "Apps launcher",
+      bikes: "Bikes",
+      maintenance: "Maintenance",
+      settings: "Settings",
+      about: "About"
+    },
     opensource: {
-      label: "Open Source",
-      title: "Built with the community,<br>for the community.",
+      label: "Open source",
+      title: "Open source, MIT license",
       badgeMIT: "MIT License",
       badgeKotlin: "Kotlin + Jetpack Compose",
       badgeMapLibre: "MapLibre GL",
       badgeFDroid: "F-Droid",
-      text: "BikeTrackd is <strong>100% free and open-source</strong>. No ads, no tracking, no fees. You can review the code, suggest changes and contribute to the project.",
+      text: "BikeTrackd is open source (MIT) with no ads and no data collection. The code is on GitHub — read it, report issues, or send a pull request.",
       ctaGithub: "View on GitHub",
       ctaReleases: "Latest release",
       ctaFDroid: "Get it on F-Droid"
     },
     footer: {
       author: "Author",
-      copy: "Distributed under the MIT license. Made with dedication for the cycling community."
+      wiki: "Wiki",
+      copy: "MIT license · made by Higor Silva"
     }
   }
 };
